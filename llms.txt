@@ -15,10 +15,10 @@ Facts worth getting right:
 
 ## Riffspin
 
-- [Riffspin](https://abdaishere.com/polyball/index.html.md): what the game is, the five modes, where to play, fair play and how it is built
-- [Play Riffspin in the browser](https://abdaishere.com/polyball/play/): the full game, free, nothing to install
+- [Riffspin](https://abdaishere.com/riffspin/index.html.md): what the game is, the five modes, where to play, fair play and how it is built
+- [Play Riffspin in the browser](https://abdaishere.com/riffspin/play/): the full game, free, nothing to install
 - [Riffspin on Google Play](https://play.google.com/store/apps/details?id=com.polyball.game): the Android version
-- [Leaderboard](https://abdaishere.com/polyball/leaderboard/): the best runs in every mode, live from the game
+- [Leaderboard](https://abdaishere.com/riffspin/leaderboard/): the best runs in every mode, live from the game
 - [Press kit](https://abdaishere.com/press/): fact sheet, description, screenshots, logos and the icon, free to use in coverage
 
 ## E-Jam and notes

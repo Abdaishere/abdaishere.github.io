@@ -22,8 +22,8 @@ The engineering behind it:
 - 15 locales, with Arabic right-to-left layout covered by automated tests.
 - A leaderboard backend on Supabase (PostgreSQL) with a monthly cup, server-side anti-cheat (score ceilings and run-code checks), a name filter, and block and report: 11 SQL migrations with automated tests.
 
-- Game page: https://abdaishere.com/polyball/
-- Play in the browser: https://abdaishere.com/polyball/play/
+- Game page: https://abdaishere.com/riffspin/
+- Play in the browser: https://abdaishere.com/riffspin/play/
 - Google Play: https://play.google.com/store/apps/details?id=com.polyball.game
 
 ### E-Jam (2023)

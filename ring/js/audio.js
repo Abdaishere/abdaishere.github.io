@@ -1,7 +1,7 @@
 /* The Ring's sound. Loaded on the first press of Sound and never before; no audio file is fetched,
  * every tone is synthesised here.
  *
- * The voices are the game's (web/polyball/band.js, copied from PolyBall's sfx.gd): the chime's three
+ * The voices are the game's (web/riffspin/band.js, copied from PolyBall's sfx.gd): the chime's three
  * partials, the bass's triangle and sub. The key is the game's, A minor, and every note is from its
  * pentatonic (sfx.gd FIXED_MIDI, C D E G A), the starter kit's rule that no two of them clash.
  *

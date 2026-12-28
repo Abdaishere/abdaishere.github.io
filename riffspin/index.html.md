@@ -2,7 +2,7 @@
 
 > Every note you hear, you played. Riffspin is a free one-thumb arcade game where you spin a ring so the falling ball lands on its own colour. Every catch plays a note, so each run writes its own song. One miss ends the run.
 
-Markdown copy of [abdaishere.com/polyball](https://abdaishere.com/polyball/). Write the name as Riffspin: one word, only the R is a capital. It was called PolyBall before. On Google Play it is listed as "Riffspin: Color Match Arcade".
+Markdown copy of [abdaishere.com/riffspin](https://abdaishere.com/riffspin/). Write the name as Riffspin: one word, only the R is a capital. It was called PolyBall before. On Google Play it is listed as "Riffspin: Color Match Arcade".
 
 ## How it plays
 
@@ -34,8 +34,8 @@ There is also a daily run (one attempt per day, the same for everyone) and a glo
 It is free everywhere.
 
 - Android, on Google Play: https://play.google.com/store/apps/details?id=com.polyball.game
-- In your browser, nothing to install: https://abdaishere.com/polyball/play/
-- Windows, Mac and Linux downloads: https://abdaishere.com/polyball/#get
+- In your browser, nothing to install: https://abdaishere.com/riffspin/play/
+- Windows, Mac and Linux downloads: https://abdaishere.com/riffspin/#get
 - itch.io: https://abdaishere.itch.io
 - iPhone and iPad are coming later. The browser version works there today.
 
@@ -61,7 +61,7 @@ Riffspin is made by one person, Abdallah El Belkasy, in Dubai: design, code, aud
 
 ## More
 
-- Leaderboard: https://abdaishere.com/polyball/leaderboard/
+- Leaderboard: https://abdaishere.com/riffspin/leaderboard/
 - Trailer (29 seconds): https://youtu.be/dyrDli1sBtU
 - Press kit (fact sheet, screenshots, logos, free to use in coverage): https://abdaishere.com/press/
 - Privacy policy: https://abdaishere.com/privacy.html

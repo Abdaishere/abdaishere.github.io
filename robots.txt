@@ -2,9 +2,9 @@ User-agent: *
 Allow: /
 Disallow: /play/
 
-# /polyball/play/ is the playable build itself: let search engines index it so people
+# /riffspin/play/ is the playable build itself: let search engines index it so people
 # can find the game directly, not just the project page above it. /play/ stays
-# disallowed, it is only a redirect stub to /polyball/play/.
+# disallowed, it is only a redirect stub to /riffspin/play/.
 User-agent: Twitterbot
 Allow: /
 

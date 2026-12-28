@@ -1,6 +1,6 @@
 /* PolyBall's own dark palette and components. Since the v3 rebuild this styles one page,
-   /polyball/leaderboard/, which keeps the game's look rather than the site's; the project page at
-   /polyball/ is on the site shell (/site.css) with the five ring colours scoped into it. Since
+   /riffspin/leaderboard/, which keeps the game's look rather than the site's; the project page at
+   /riffspin/ is on the site shell (/site.css) with the five ring colours scoped into it. Since
    1 Oct 2026 the leaderboard wears that shell's header and status bar too, so /site.css loads first
    and this file keeps everything below them in the game's look.
    Rules of the system:
@@ -60,7 +60,7 @@ section :focus-visible,.pb-foot :focus-visible{ outline:2px solid var(--accent);
 .vh{ position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap }
 .skip{ position:absolute; left:-999px } .skip:focus{ left:var(--s4); top:var(--s4); z-index:99; background:var(--accent); color:var(--on-accent); padding:var(--s3) var(--s4); border-radius:var(--r-ctl) }
 
-/* The shell's column, so the page starts on the same left edge as the header and as /polyball/; the
+/* The shell's column, so the page starts on the same left edge as the header and as /riffspin/; the
    game's own 1160 px cap stays on what is inside it. */
 section .wrap,.pb-foot .wrap{ width:min(100% - 2 * var(--pad),84rem); margin-inline:auto }
 section .wrap>*{ max-width:1160px }

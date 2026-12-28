@@ -1,5 +1,5 @@
 /* abdaishere.com v3, "Signal".
-   One stylesheet for /, /e-jam/, /polyball/ and /cv/. The organising idea: the site is an
+   One stylesheet for /, /e-jam/, /riffspin/ and /cv/. The organising idea: the site is an
    instrument panel. Every claim is a measurement with a unit and a source, set in the same
    primitive (.m). Type runs at poster scale, the grid is 12 columns of hairlines, and the only
    thing that moves is the trace behind the hero.
@@ -178,7 +178,7 @@ html:not(.js) .status-in .sb-still { display: inline-flex; }
 }
 @media (min-width: 40rem) and (max-width: 59.99rem) { .beatbar .fact + .fact { flex-basis: 100%; } }
 @media (max-width: 84.99rem) { .beatbar .proof { display: none !important; } }
-/* /polyball/: the item leads its bar, and the widest proof ("best 12,482, on Windows · 100+ players")
+/* /riffspin/: the item leads its bar, and the widest proof ("best 12,482, on Windows · 100+ players")
    fits beside it from 82rem, with 34 px to spare. */
 @media (max-width: 81.99rem) { .proof[data-min="82rem"] { display: none !important; } }
 

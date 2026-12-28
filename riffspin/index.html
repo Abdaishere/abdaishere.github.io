@@ -1,29 +1,416 @@
 <!doctype html>
-<html lang="en">
+<html lang="en-GB">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Riffspin</title>
-<meta name="description" content="Riffspin, the game that was called PolyBall. Every note you hear, you played.">
-<link rel="canonical" href="https://abdaishere.com/polyball/">
-<!-- The game's new name as an address. The page itself stays at /polyball/: store, itch, video and
-     release links all point there. The share tags are repeated here because chat apps read this page
-     without following the redirect. -->
+<title>Riffspin: every note you hear, you played</title>
+<meta name="description" content="Drop the ball on its own colour. Every catch plays a note, so each run composes its own soundtrack. One miss ends the run. Free on Google Play, or play it right now in your browser.">
+<!-- Canonical host: abdaishere.com (GitHub Pages custom domain, web/CNAME). abdaishere.github.io
+     301s here. Change canonical, og:url, og:image and the JSON-LD url together. -->
+<link rel="canonical" href="https://abdaishere.com/riffspin/">
+<link rel="alternate" type="text/markdown" href="https://abdaishere.com/riffspin/index.html.md" title="This page as Markdown">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#FAFAF7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0A0B0F" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/img/favicon.svg?v=2" type="image/svg+xml">
+<link rel="icon" href="/img/favicon-32.png?v=2" type="image/png" sizes="32x32">
+<link rel="icon" href="/img/favicon-192.png?v=2" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png?v=2">
 <meta property="og:type" content="website">
-<meta property="og:url" content="https://abdaishere.com/polyball/">
+<meta property="og:url" content="https://abdaishere.com/riffspin/">
 <meta property="og:site_name" content="Riffspin">
 <meta property="og:title" content="Riffspin: one miss ends the run">
 <meta property="og:description" content="Drop the ball on its own colour. Every catch makes the next one faster. One miss, and only one way back.">
-<meta property="og:image" content="https://abdaishere.com/img/og/polyball.png?v=5">
+<!-- Absolute, not relative: every scraper (Facebook, Slack, Discord, X, LinkedIn) silently drops a
+     relative og:image. PNG, not WebP: Facebook and LinkedIn do not render a WebP og:image. -->
+<meta property="og:image" content="https://abdaishere.com/img/og/polyball.png?v=6">
 <meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Riffspin: Every note you hear, you played. The five-colour neon ring beside it.">
+<meta property="og:image:alt" content="Riffspin: the wordmark, the line Every note you hear, you played., Catch the ball on its colour and the music builds, one note at a time. Free on Android, browser and desktop. The five-colour neon ring on the right.">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="/favicon.ico" sizes="48x48">
-<link rel="icon" href="/img/favicon.svg?v=2" type="image/svg+xml">
-<script>location.replace('/polyball/' + location.search + location.hash);</script>
-<meta http-equiv="refresh" content="0; url=/polyball/">
+<meta name="twitter:image" content="https://abdaishere.com/img/og/polyball.png?v=6">
+<meta name="twitter:image:alt" content="Riffspin: Every note you hear, you played. The five-colour neon ring beside it.">
+
+<!-- Everything this page loads: site.css, boot.js, site.js, page.js, board.js, proof.js, self-hosted woff2, the gameplay loop,
+     one Supabase origin (read-only leaderboard), the game in a same-origin frame, and the trailer
+     iframe only after a click. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; media-src 'self'; connect-src https://osnwwrpkyvcflfcixwmw.supabase.co; frame-src 'self' https://www.youtube-nocookie.com; base-uri 'none'; form-action 'none'">
+
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":["VideoGame","MobileApplication"],"@id":"https://abdaishere.com/riffspin/#game","name":"Riffspin","alternateName":["PolyBall","Riffspin: Color Match Arcade"],"url":"https://abdaishere.com/riffspin/","description":"A free colour-matching arcade game. Rotate the ring so the ball lands on its own colour. Every catch plays a note, so each run composes its own soundtrack. One miss ends the run. No music files ship with the game: every note is synthesised from how you play.","image":"https://abdaishere.com/img/og/polyball.png?v=6","genre":["Arcade","Casual","Music"],"gamePlatform":["Android","Web browser","Windows","macOS","Linux"],"operatingSystem":"Android, Windows, macOS, Linux, Web","applicationCategory":"GameApplication","softwareVersion":"0.11.0","playMode":"SinglePlayer","numberOfPlayers":{"@type":"QuantitativeValue","value":1},"isAccessibleForFree":true,"inLanguage":["en","es","pt-BR","fr","de","it","ru","tr","ja","ko","zh-Hans","ar","ar-EG","hi","id"],"installUrl":"https://play.google.com/store/apps/details?id=com.polyball.game","sameAs":["https://play.google.com/store/apps/details?id=com.polyball.game","https://abdaishere.itch.io"],"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"author":{"@type":"Person","@id":"https://abdaishere.com/#person","name":"Abdallah El Belkasy","url":"https://abdaishere.com/"},"publisher":{"@id":"https://abdaishere.com/#person"}}
+</script>
+<link rel="preload" href="/fonts/bricolage-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/plex-sans-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/jetbrains-mono-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/site.css">
+<style>
+/* The one page that gets more than one accent: this is the game's home, and the ring is its mark.
+   The five colours come from web/brand/ and the game's own theme. */
+:root { --r-green: #4BD86B; --r-cyan: #3FD0E0; --r-magenta: #F45CD0; --r-yellow: #FFD23F; --r-red: #FF5A5A; --gold: light-dark(#8A5E00, #FFC24B); --m-classic: #5AD1E6; --m-remix: #FF7A9C; --m-music: #B06CFF; --m-time: #FFC24B; --m-zen: #5BD6A0; }
+.ring-line { height: 2px; border: 0; margin: 0; background: linear-gradient(90deg, var(--r-green), var(--r-cyan), var(--r-magenta), var(--r-yellow), var(--r-red)); }
+.wordmark { width: min(100%, 26rem); height: auto; }
+
+/* the play stage: a 9:16 frame holding the poster, then the game itself */
+.stage { position: relative; width: min(100%, 22rem); aspect-ratio: 9 / 16; border: 1px solid var(--line); background: #08090C; overflow: hidden; }
+.stage > img, .stage > iframe, .stage > video { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.stage > img, .stage > video { object-fit: cover; }
+.stage > video { pointer-events: none; }
+.stage-play { position: absolute; inset: 0; z-index: 1; }
+/* caption left, the loop's Pause right: off the footage, where it would pass for a game button */
+.stage-row { display: flex; align-items: flex-start; justify-content: space-between; gap: 1rem; width: min(100%, 22rem); }
+.stage-row .pause { flex: none; }
+.play-col { display: flex; flex-direction: column; gap: 1rem; align-items: flex-start; }
+/* The one line on this page written for an engineer rather than a player. It is in the first
+   screen on purpose, in the game's own tone, and the hairline is what keeps it from reading as
+   more marketing copy. */
+.engineer { max-width: 52ch; padding-top: 0.9rem; border-top: 1px solid var(--line); font: 500 0.75rem/1.7 var(--mono); letter-spacing: 0.02em; color: var(--mut); }
+.engineer a { color: var(--signal); white-space: nowrap; }
+
+/* trailer: click to load, so nothing is requested from YouTube until asked */
+.trailer { position: relative; display: block; width: min(100%, 60rem); aspect-ratio: 16 / 9; padding: 0; border: 1px solid var(--line); background: #000; cursor: pointer; overflow: hidden; }
+.trailer img { width: 100%; height: 100%; object-fit: cover; opacity: 0.85; transition: opacity var(--t); }
+.trailer:hover img { opacity: 1; }
+.trailer .play-mark, .stage-play .play-mark { position: absolute; inset: 0; margin: auto; width: 76px; height: 76px; border-radius: 50%; background: var(--signal-fill); color: var(--on-signal); display: grid; place-items: center; }
+.trailer .play-mark svg, .stage-play .play-mark svg { width: 30px; height: 30px; margin-left: 4px; fill: currentColor; }
+.trailer .len { position: absolute; left: 0.75rem; bottom: 0.75rem; padding: 0.35rem 0.6rem; background: rgba(0, 0, 0, 0.72); color: #fff; font: 500 0.75rem/1 var(--mono); }
+
+.rail { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: clamp(0.5rem, 1.5vw, 1rem); }
+.rail figure { margin: 0; }
+.rail img { width: 100%; height: auto; border: 1px solid var(--line); }
+.rail figcaption { margin-top: 0.5rem; font: 400 0.75rem/1.5 var(--mono); color: var(--mut); }
+@media (max-width: 40rem) { .rail { grid-template-columns: repeat(3, minmax(0, 1fr)); } .rail figure:nth-child(n+4) { display: none; } }
+
+.modes { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: var(--gap); }
+.modes > div { border-top: 3px solid var(--mc); padding-top: 0.85rem; }
+.modes h3 { font: 700 1.25rem/1.2 var(--display); letter-spacing: -0.01em; }
+.modes p { margin-top: 0.35rem; color: var(--mid); }
+@media (max-width: 63.99rem) { .modes { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 39.99rem) { .modes { grid-template-columns: 1fr; } }
+
+/* the cup teaser's player cards, in v3 tokens. The plate cosmetics (flair frames, name fonts)
+   stay on /riffspin/leaderboard/, which keeps the game's own dark palette. */
+#cupTop { display: grid; gap: 0.5rem; list-style: none; margin: 0; padding: 0; }
+#cupLast { margin-top: 0.75rem; }
+.pcard { display: grid; grid-template-columns: auto minmax(0, 1fr) auto auto; align-items: center; gap: 1rem; border: 1px solid var(--line); padding: 0.75rem 1rem; }
+.pcard.first { border-color: var(--gold); }
+.pcard .rank { width: 1.75rem; text-align: center; font: 700 1.125rem/1 var(--mono); color: var(--mut); }
+.pcard.first .rank, .pcard.first .score { color: var(--gold); }
+.pcard .nm { font: 600 1.0625rem/1.2 var(--sans); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pcard .ti { font: 500 0.75rem/1.4 var(--mono); color: var(--mut); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pcard .score { font: 700 1.375rem/1 var(--display); font-variant-numeric: tabular-nums; grid-column: -2; }
+.pcard .plat { display: inline-flex; align-items: center; gap: 0.4rem; color: var(--mut); font: 500 0.6875rem/1 var(--mono); letter-spacing: 0.08em; text-transform: uppercase; }
+.pcard .plat svg { width: 18px; height: 18px; }
+.pcard .plat:empty { display: none; }
+@media (max-width: 40rem) { .pcard { gap: 0.5rem; } .pcard .plat span { display: none; } }
+
+/* the band: the game's note engine in miniature (band.js). Keys are the five ring colours with dark
+   numerals, which clear 6.9:1 on the palest of them in either theme. */
+.band { margin: 0; display: grid; gap: 1rem; border: 1px solid var(--line); background: var(--panel); padding: clamp(1rem, 3vw, 1.5rem); }
+.band-keys { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0.5rem; touch-action: manipulation; -webkit-user-select: none; user-select: none; }
+.band-key { aspect-ratio: 1; min-height: 44px; border: 0; background: var(--k); color: #0A0B0F; font: 700 1.25rem/1 var(--display); cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.band-key:active { filter: brightness(1.15); }
+@media (prefers-reduced-motion: no-preference) {
+  .band-key.hit { animation: band-hit 260ms var(--ease-out); }
+  @keyframes band-hit { from { transform: scale(0.9); } to { transform: none; } }
+}
+.band-read { display: flex; gap: 1.5rem; margin: 0; font: 500 0.75rem/1.4 var(--mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--mut); }
+.band-read b { color: var(--ink); font-variant-numeric: tabular-nums; text-transform: none; }   /* Am, not AM: case is the chord quality */
+.band-layers { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.5rem; list-style: none; margin: 0; padding: 0; }
+.band-layers li { border: 1px dashed var(--line); padding: 0.5rem 0.6rem; font: 600 0.875rem/1.2 var(--sans); color: var(--mut); transition: color var(--t), border-color var(--t); }
+.band-layers li span { display: block; font: 400 0.6875rem/1.4 var(--mono); }
+/* in = playing: solid border and full ink, so it does not rest on colour alone */
+.band-layers li.in { border-style: solid; border-color: var(--signal); color: var(--ink); }
+
+.dl-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); gap: var(--gap); }
+.dl-card { display: flex; align-items: center; gap: 1rem; border: 1px solid var(--line); padding: 1rem; color: inherit; text-decoration: none; min-height: 88px; transition: border-color var(--t); }
+.dl-card:hover { border-color: var(--ink); }
+.dl-card svg { width: 28px; height: 28px; flex: none; color: var(--mid); }
+.dl-card b { display: block; font: 600 1.0625rem/1.25 var(--sans); }
+.dl-card span { font: 400 0.75rem/1.5 var(--mono); color: var(--mut); }
+</style>
+<script src="/boot.js"></script>
 </head>
-<body><p><a href="/polyball/">Riffspin is at /polyball/</a></p></body>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top">
+  <div class="wrap top-in">
+    <a class="brand" href="#top"><img src="/brand/wordmark-ring.svg" alt="Riffspin" width="100" height="30"></a>
+    <button class="btn-plain menu-btn" type="button" id="menu" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav class="nav" id="nav" aria-label="Sections">
+      <a href="#trailer">Trailer</a>
+      <a href="#modes">Modes</a>
+      <a href="#leaderboard">Leaderboard</a>
+      <a href="#get">Get it</a>
+      <a href="#built">How it's built</a>
+    </nav>
+    <button class="btn-plain" type="button" id="theme"><span class="sr">Switch to </span><span class="t-light">Light</span><span class="t-dark">Dark</span><span class="sr"> theme</span></button>
+  </div>
+</header>
+
+<main id="main">
+<div class="status">
+  <div class="wrap status-in">
+    <span class="sb-beat needs-js tapctl" id="beatitem">
+      <button class="sb-tap" type="button" id="tap" aria-label="Tap on the beat"><span class="sb-pulse" aria-hidden="true"><svg viewBox="0 0 20 20" focusable="false"><circle class="sb-dot" cx="10" cy="10" r="3.25"/><circle class="sb-fill" cx="10" cy="10" r="4"/></svg><canvas class="sb-ring"></canvas></span><span class="sb-say" id="streak" aria-hidden="true">Tap</span></button>
+      <button class="sb-sound" type="button" id="sound" aria-pressed="false" aria-label="Sound"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path class="s-on" d="M15.5 9a4.5 4.5 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11"/><path class="s-off" d="M3 3l18 18"/></svg></button>
+      <span class="sr" id="tap-status" role="status"></span>
+    </span>
+    <span class="sb-still"><i aria-hidden="true"></i>Tap</span>
+    <span>Free to play</span>
+    <span>Android · browser · desktop</span>
+    <span>No sign-up</span>
+    <span>Version 0.11.0</span>
+    <a class="proof" id="proof" href="#leaderboard" data-platform data-min="82rem" hidden></a>
+  </div>
+</div>
+
+  <section class="hero" id="top" aria-labelledby="pb-h">
+    <div class="wrap split">
+      <div class="story copy">
+        <img class="wordmark" src="/brand/wordmark-ring.svg" alt="Riffspin" width="576" height="172">
+        <h1 id="pb-h" class="claim">Every note you hear, you played.</h1>
+        <p class="lede">Catch the ball on its colour and the music builds, one note at a time. One miss ends the run.</p>
+        <div class="cta">
+          <a class="btn primary" id="play" href="/riffspin/play/">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>Play in your browser</a>
+          <a class="btn" href="https://play.google.com/store/apps/details?id=com.polyball.game">Get it on Google Play</a>
+        </div>
+        <p class="cap">Formerly PolyBall. Also on <a href="#get">Windows, Mac and Linux</a>, and on <a href="https://abdaishere.itch.io">itch.io</a>. Nothing to install to try it.</p>
+        <p class="engineer">Made by one person. Every note synthesised at runtime, 15 languages, six build targets from one CI run. <a href="#built">How it's built →</a></p>
+      </div>
+      <div class="aside play-col">
+        <div class="stage" id="stage">
+          <img src="loop-poster.webp" width="540" height="960" fetchpriority="high" decoding="async" alt="A Classic run in Riffspin on a phone: score 6, a cyan ball falling toward a five-sided ring with its colours around the edge.">
+          <a class="stage-play" id="stagePlay" href="/riffspin/play/" aria-label="Play in your browser"><span class="play-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span></a>
+        </div>
+        <div class="stage-row">
+          <p class="cap" id="stage-note"><span class="loop-note" hidden>Four seconds of a Classic run, recorded in 0.10.4, without its sound. </span>The game itself runs in the browser, sound on. <a id="fullscreen" href="/riffspin/play/">Open it full screen</a>.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+  <hr class="ring-line">
+
+  <section class="sec" id="hook" aria-labelledby="hook-h">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="label">The sound</p>
+        <h2 id="hook-h">You are the band</h2>
+        <p class="lede">Riffspin ships with no music files at all. Every sound you hear came from how you played.</p>
+      </div>
+      <div class="split">
+        <div class="story">
+          <section class="block">
+            <h3>Every catch is a note</h3>
+            <p class="prose">Land the ball on its colour and you hear it. That was you.</p>
+          </section>
+          <section class="block">
+            <h3>Keep your streak and the band joins in</h3>
+            <p class="prose">First the bass. Then the harmony. Hit Fever and the whole thing takes off.</p>
+          </section>
+          <section class="block">
+            <h3>One miss and it all stops</h3>
+            <p class="prose">Silence. Then you tap play again, because that song was getting good.</p>
+          </section>
+        </div>
+        <div class="aside">
+          <figure class="band needs-js" id="band" aria-labelledby="band-cap">
+            <div class="band-keys" role="group" aria-label="The five colours">
+              <button class="band-key" type="button" data-i="0" style="--k: var(--r-green)" aria-label="Colour 1, the root of the chord">1</button>
+              <button class="band-key" type="button" data-i="1" style="--k: var(--r-cyan)" aria-label="Colour 2, the third">2</button>
+              <button class="band-key" type="button" data-i="2" style="--k: var(--r-magenta)" aria-label="Colour 3, the fifth">3</button>
+              <button class="band-key" type="button" data-i="3" style="--k: var(--r-yellow)" aria-label="Colour 4, the seventh">4</button>
+              <button class="band-key" type="button" data-i="4" style="--k: var(--r-red)" aria-label="Colour 5, the ninth">5</button>
+            </div>
+            <p class="band-read"><span>Chord <b id="band-chord">Am</b></span><span>Streak <b id="band-streak">0</b></span></p>
+            <ol class="band-layers">
+              <li data-layer="bass">Bass <span>at 2</span></li>
+              <li data-layer="arp">Arpeggio <span>at 5</span></li>
+              <li data-layer="lead">Lead <span>at 8</span></li>
+            </ol>
+            <figcaption class="cap" id="band-cap">Play it here, sound on. Each colour is a note of the chord underneath, so one key plays a different note as the chords go round. Keep tapping and the bass, then the arpeggio, then the lead come in, at the same streaks as in the game. Stop for two beats and it all stops, which is what a miss does. The chords, tempo and gates are copied from the game's source.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="trailer" aria-labelledby="trailer-h">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="label">Trailer</p>
+        <h2 id="trailer-h">See it in thirty seconds</h2>
+      </div>
+      <button class="trailer" type="button" id="trailerBtn" aria-label="Play the Riffspin trailer, 29 seconds, with sound">
+        <img src="trailer-poster.webp" alt="" loading="lazy" width="1280" height="720">
+        <span class="play-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>
+        <span class="len">0:29 · with sound</span>
+      </button>
+    </div>
+  </section>
+
+  <section class="sec" id="look" aria-labelledby="look-h">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="label">A quick look</p>
+        <h2 id="look-h">Five screens, before you press play</h2>
+      </div>
+      <div class="rail">
+        <figure><img src="/img/phone_01_run_combo.webp" alt="A run in progress with a growing streak" loading="lazy" width="1080" height="1920"><figcaption>Catch, catch, catch. The streak builds.</figcaption></figure>
+        <figure><img src="/img/phone_02_run_fever.webp" alt="Fever mode with the screen washed in gold" loading="lazy" width="1080" height="1920"><figcaption>Fever, when the whole screen turns gold</figcaption></figure>
+        <figure><img src="/img/phone_03_home.webp" alt="The home screen" loading="lazy" width="1080" height="1920"><figcaption>Three sides, or sixty-three</figcaption></figure>
+        <figure><img src="/img/phone_04_shop.webp" alt="The shop with balls, trails and plates" loading="lazy" width="1080" height="1920"><figcaption>Spend what you earned</figcaption></figure>
+        <figure><img src="/img/phone_05_box.webp" alt="Opening a mystery box" loading="lazy" width="1080" height="1920"><figcaption>Boxes show you what's inside before you pay</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="modes" aria-labelledby="modes-h">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="label">Modes</p>
+        <h2 id="modes-h">Five ways to play</h2>
+      </div>
+      <div class="modes">
+        <div style="--mc:var(--m-classic)"><h3>Classic</h3><p>The pure loop. Endless, and it only gets faster.</p></div>
+        <div style="--mc:var(--m-remix)"><h3>Remix</h3><p>Classic, plus a new twist every ten catches. Each stage ends on a boss ball.</p></div>
+        <div style="--mc:var(--m-music)"><h3>Music</h3><p>Perform the song. Balls land on the beat.</p></div>
+        <div style="--mc:var(--m-time)"><h3>Time</h3><p>Beat the clock. Clean catches buy back seconds.</p></div>
+        <div style="--mc:var(--m-zen)"><h3>Zen</h3><p>No clock, no score, and no way to lose.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="leaderboard" aria-labelledby="lb-h">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="label">Leaderboard</p>
+        <h2 id="lb-h">Who's on top</h2>
+        <p class="lede" id="cupLede">The best Classic runs on five sides, live from the game. Beat one and your name goes up here.</p>
+      </div>
+      <div class="split">
+        <div class="story">
+          <ol id="cupTop" aria-label="Current top three" aria-busy="true"></ol>
+          <p class="cap" id="cupLast" hidden></p>
+          <p class="links"><a class="btn" href="leaderboard/">See the full leaderboard</a></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="get" aria-labelledby="get-h">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="label">Get it</p>
+        <h2 id="get-h">Play anywhere. It's free.</h2>
+        <p class="lede">Riffspin is on Google Play, which is the best way to play. The browser build needs nothing at all, and the desktop builds are version 0.10.11.</p>
+      </div>
+      <div class="dl-grid">
+        <a class="dl-card" href="https://play.google.com/store/apps/details?id=com.polyball.game">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.2 9.4h11.6v7.2a1.2 1.2 0 0 1-1.2 1.2h-1v2.9a1.3 1.3 0 0 1-2.6 0v-2.9h-2v2.9a1.3 1.3 0 0 1-2.6 0v-2.9h-1a1.2 1.2 0 0 1-1.2-1.2V9.4Zm-3 0a1.3 1.3 0 0 1 1.3 1.3v4.2a1.3 1.3 0 0 1-2.6 0v-4.2A1.3 1.3 0 0 1 3.2 9.4Zm17.6 0a1.3 1.3 0 0 1 1.3 1.3v4.2a1.3 1.3 0 0 1-2.6 0v-4.2a1.3 1.3 0 0 1 1.3-1.3ZM6.3 8.4c.2-1.9 1.3-3.5 3-4.5l-1.1-1.6a.4.4 0 0 1 .7-.5l1.2 1.7a6.9 6.9 0 0 1 3.8 0l1.2-1.7a.4.4 0 0 1 .7.5l-1.1 1.6c1.7 1 2.8 2.6 3 4.5H6.3Zm3.1-2.6a.7.7 0 1 0 0 1.4.7.7 0 0 0 0-1.4Zm5.2 0a.7.7 0 1 0 0 1.4.7.7 0 0 0 0-1.4Z"/></svg>
+          <div><b>Android</b><span>Free on Google Play</span></div></a>
+        <a class="dl-card" href="/riffspin/play/">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 2.5 15.4 0 18M12 3c-2.5 2.6-2.5 15.4 0 18"/></svg>
+          <div><b>Browser</b><span>Nothing to install · 40 MB</span></div></a>
+        <a class="dl-card" href="https://github.com/Abdaishere/abdaishere.github.io/releases/download/v0.10.11/PolyBall-Windows-x86_64.exe" download>
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 5.5 10.5 4.4v7.1H3V5.5Zm8.6-1.3L21 3v8.5h-9.4V4.2ZM3 12.5h7.5v7.1L3 18.5v-6Zm8.6 0H21V21l-9.4-1.3v-7.2Z"/></svg>
+          <div><b>Windows</b><span>Just run it · 113.9 MB</span></div></a>
+        <a class="dl-card" href="https://github.com/Abdaishere/abdaishere.github.io/releases/download/v0.10.11/PolyBall-macOS-universal.zip" download>
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.2 12.7c0-2.3 1.9-3.4 2-3.5-1.1-1.6-2.8-1.8-3.4-1.8-1.4-.1-2.8.9-3.5.9-.7 0-1.8-.9-3-.8-1.5 0-2.9.9-3.7 2.3-1.6 2.7-.4 6.8 1.1 9 .8 1.1 1.7 2.3 2.9 2.3 1.2 0 1.6-.7 3-.7 1.4 0 1.8.7 3 .7 1.3 0 2.1-1.1 2.8-2.2.9-1.3 1.3-2.5 1.3-2.6-.1 0-2.5-1-2.5-3.6ZM14 5.9c.6-.8 1-1.9.9-3-.9 0-2 .6-2.7 1.4-.6.7-1.1 1.8-.9 2.9 1 .1 2-.5 2.7-1.3Z"/></svg>
+          <div><b>Mac</b><span>Apple and Intel · 64.7 MB</span></div></a>
+        <a class="dl-card" href="https://github.com/Abdaishere/abdaishere.github.io/releases/download/v0.10.11/PolyBall-Linux-x86_64.x86_64" download>
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.2c-2.1 0-3.5 1.6-3.5 3.8v2.2c0 1-.5 1.8-1.2 2.7-1.2 1.6-2.3 3.2-2.3 5.3 0 1.1.4 2 1 2.7l-.7 1.4c-.3.6 0 1.2.6 1.3l2.2.4c.4.5 1 .8 1.7.8h4.4c.7 0 1.3-.3 1.7-.8l2.2-.4c.6-.1.9-.7.6-1.3l-.7-1.4c.6-.7 1-1.6 1-2.7 0-2.1-1.1-3.7-2.3-5.3-.7-.9-1.2-1.7-1.2-2.7V6c0-2.2-1.4-3.8-3.5-3.8Zm-1.7 3.3c.5 0 .9.5.9 1.2s-.4 1.2-.9 1.2-.9-.5-.9-1.2.4-1.2.9-1.2Zm3.4 0c.5 0 .9.5.9 1.2s-.4 1.2-.9 1.2-.9-.5-.9-1.2.4-1.2.9-1.2ZM12 8.6c.9 0 1.7.5 1.7 1s-.8 1.1-1.7 1.1-1.7-.6-1.7-1.1.8-1 1.7-1Z"/></svg>
+          <div><b>Linux</b><span>64-bit · 79.8 MB</span></div></a>
+      </div>
+      <p class="cap spaced">iPhone and iPad are coming later. The browser version works there today.</p>
+    </div>
+  </section>
+
+  <section class="sec" id="built" aria-labelledby="built-h">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="label">How it's built</p>
+        <h2 id="built-h">One person, six platforms, no music files</h2>
+        <p class="lede">The engineering, for anyone who wants to look. Nothing below is rounded in my favour.</p>
+      </div>
+      <div class="split">
+        <div class="story">
+          <section class="block">
+            <h3>The game plays every note itself</h3>
+            <p class="prose">No music files ship with Riffspin. There is a synthesiser instead: sixteen instruments built from additive recipes, up to twelve notes at once, colour mapped to chord degree across an eight-bar progression, and bass, arpeggio and lead performed note by note on a swung grid. That is why the soundtrack can only be the run you just played.</p>
+          </section>
+          <section class="block">
+            <h3>One person cannot test six platforms by hand</h3>
+            <p class="prose">So nobody does. Continuous integration builds macOS, the iOS simulator, an iOS device, Linux, Web and Windows from one run, and gameplay bots play twenty-four runs a pass with deliberate mistakes injected, so the economy numbers that come out the other end look like a real player's rather than a perfect one's.</p>
+          </section>
+          <section class="block">
+            <h3>The difficulty curve came from real thumbs</h3>
+            <p class="prose">Opt-in telemetry records each move as a line of JSON under an anonymous rotating install id, partial runs included. That data re-derived the curve as a reaction budget instead of a guess, which removed the deaths that were caused by an impossible deadline rather than a mistake, all the way from three sides up to sixty-three.</p>
+          </section>
+          <section class="block">
+            <h3>It plays in Arabic the way Arabic reads</h3>
+            <p class="prose">Fifteen locales, including Modern Standard and Egyptian Arabic, with right-to-left layout and bidirectional share text both covered by automated tests rather than a spot check before release.</p>
+          </section>
+          <section class="block">
+            <h3>The leaderboard checks every score</h3>
+            <p class="prose">The board runs on Supabase, which is PostgreSQL underneath. Before each run the game asks the server for a run code, and a score only counts if it comes back with one. The server also holds a ceiling for what a run of that length can score, filters names, and lets you block or report a player. A cup starts fresh every month. All of it is eleven SQL migrations with automated tests.</p>
+          </section>
+          <section class="block">
+            <h3>The browser build was silent</h3>
+            <p class="prose">And nobody had noticed. Creating an audio bus at runtime disconnects the master bus from the speakers on the web export, which is an engine bug, not a game one. The fix was to stop creating buses after boot. On top of that, iOS mutes web audio when the physical ringer switch is off, so the shell now nudges the context back awake. Both were found by a check that measures the real signal reaching the output, because counting buffers had said everything was fine.</p>
+          </section>
+          <ul role="list" class="tags" aria-label="Technologies"><li>Godot 4</li><li>GDScript</li><li>GitHub Actions</li><li>Supabase</li></ul>
+        </div>
+        <div class="aside">
+          <dl class="ledger flat" aria-label="Riffspin measurements">
+            <div class="m">
+              <dt>Where you can get Riffspin on Google Play today.</dt>
+              <dd><b class="num" data-from="0" data-to="178" data-dec="0">178</b><span class="unit">countries</span><cite><a href="https://play.google.com/store/apps/details?id=com.polyball.game">Google Play</a></cite></dd>
+            </div>
+            <div class="m">
+              <dt>Dead payload cut out of every export.</dt>
+              <dd><b class="num">−32</b><span class="unit">MB</span><cite>Riffspin · export sizes</cite></dd>
+            </div>
+            <div class="m">
+              <dt>Fonts in every export, after static subsetting.</dt>
+              <dd><span class="from">40 MB</span><span class="arr" aria-hidden="true">→</span><span class="sr">down to</span><b class="num" data-from="40" data-to="1.5" data-dec="1">1.5</b><span class="unit">MB</span><cite>Riffspin · export sizes</cite></dd>
+            </div>
+          </dl>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="fair" aria-labelledby="fair-h">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="label">Fair play</p>
+        <h2 id="fair-h">What the game does with your data</h2>
+      </div>
+      <dl class="rows">
+        <div><dt>Free, and fair</dt><dd>Ads sit between runs, never during one. Nothing you buy changes your rank.</dd></div>
+        <div><dt>Plays offline</dt><dd>No wifi needed to play. The leaderboard catches up when you are back online.</dd></div>
+        <div><dt>No account</dt><dd>Pick a name or keep the one the game gives you. No sign-up, no email.</dd></div>
+        <div><dt>Your data</dt><dd><a href="/privacy.html">Privacy policy</a> · <a href="/delete.html">Delete my data</a> · <a href="/press/">Press kit</a></dd></div>
+      </dl>
+    </div>
+  </section>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <span>Riffspin · made by <a href="/">Abdallah El Belkasy</a></span>
+    <nav aria-label="Site"><a href="leaderboard/">Leaderboard</a><a href="/press/">Press kit</a><a href="/privacy.html">Privacy</a><a href="/delete.html">Delete my data</a></nav>
+    <p class="built">Plain HTML, CSS and JavaScript. No framework, no trackers.<span id="weight"></span></p>
+  </div>
+</footer>
+
+<script src="board.js"></script>
+<script type="module" src="/site.js"></script>
+<script type="module" src="page.js"></script>
+<script type="module" src="/proof.js"></script>
+</body>
 </html>

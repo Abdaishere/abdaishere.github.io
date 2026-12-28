@@ -44,7 +44,7 @@
   var h = location.hash.slice(1);
   if (h) document.addEventListener('DOMContentLoaded', function () {
     var id; try { id = decodeURIComponent(h); } catch (e) { id = h; }
-    if (!document.getElementById(id)) location.replace('/polyball/' + location.hash);
+    if (!document.getElementById(id)) location.replace('/riffspin/' + location.hash);
   });
 })();
 </script>
@@ -79,7 +79,7 @@
       <button class="sb-sound" type="button" id="sound" aria-pressed="false" aria-label="Sound"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path class="s-on" d="M15.5 9a4.5 4.5 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11"/><path class="s-off" d="M3 3l18 18"/></svg></button>
     </span>
     <span class="sb-still"><i aria-hidden="true"></i>120 BPM</span>
-    <a class="proof" id="proof" href="/polyball/#leaderboard" data-lead="Riffspin this month: best " data-min="85rem" hidden></a>
+    <a class="proof" id="proof" href="/riffspin/#leaderboard" data-lead="Riffspin this month: best " data-min="85rem" hidden></a>
   </div>
 </div>
 
@@ -143,8 +143,8 @@
         <div class="show">
         <figure class="reel" aria-labelledby="reel-cap">
           <div class="reel-strip">
-            <div class="phone" id="loop" data-media="/polyball">
-              <img src="/polyball/loop-poster.webp" width="540" height="960" loading="lazy" decoding="async" alt="A Classic run in Riffspin on a phone: score 6, a cyan ball falling toward a five-sided ring with its colours around the edge.">
+            <div class="phone" id="loop" data-media="/riffspin">
+              <img src="/riffspin/loop-poster.webp" width="540" height="960" loading="lazy" decoding="async" alt="A Classic run in Riffspin on a phone: score 6, a cyan ball falling toward a five-sided ring with its colours around the edge.">
             </div>
             <img class="shot" src="/img/phone_03_home.webp" width="540" height="960" loading="lazy" decoding="async" alt="Riffspin home screen: a nine-colour polygon ring, Classic mode selected, best score 28.">
             <img class="shot" src="/img/phone_01_run_combo.webp" width="540" height="960" loading="lazy" decoding="async" alt="Mid-run: score 29 on a combo of 6, a ball falling toward the ring.">
@@ -178,8 +178,8 @@
             <div><dt>Status</dt><dd>Live on <a href="https://play.google.com/store/apps/details?id=com.polyball.game">Google Play</a> since 13 November 2026, in <b>178</b> countries</dd></div>
           </dl>
           <p class="links">
-            <a class="btn primary" href="/polyball/?play">Play it in your browser</a>
-            <a class="more" href="/polyball/">The game's own page <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+            <a class="btn primary" href="/riffspin/?play">Play it in your browser</a>
+            <a class="more" href="/riffspin/">The game's own page <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
             <a class="more" href="https://play.google.com/store/apps/details?id=com.polyball.game">Get it on Google Play <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
             <a class="more" href="https://youtu.be/dyrDli1sBtU">Watch the trailer <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
             <a class="more" href="https://abdaishere.itch.io">itch.io <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>

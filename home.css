@@ -240,7 +240,7 @@ path.s5 { stroke: var(--s5); } path.s6 { stroke: var(--s6); } path.s7 { stroke: 
   .reel-strip .shot { flex: none; width: 46vw; scroll-snap-align: center; }
 }
 
-/* the five colours: the game's note engine, playable (band.js, the same one /polyball/ uses) */
+/* the five colours: the game's note engine, playable (band.js, the same one /riffspin/ uses) */
 .band { display: grid; gap: 0.75rem; padding: 1rem; border: 1px solid var(--line); background: var(--panel); }
 .band-keys { display: flex; gap: clamp(0.4rem, 1.5vw, 0.75rem); }
 .band-key { flex: 1 1 0; max-width: 4rem; aspect-ratio: 1; min-height: 44px; border: 0; border-radius: 50%; background: var(--k); color: #0A0B0F; font: 700 1rem var(--display); cursor: pointer; box-shadow: 0 0 0 1px color-mix(in srgb, var(--ink) 30%, transparent); transition: transform 90ms; -webkit-tap-highlight-color: transparent; touch-action: manipulation; }

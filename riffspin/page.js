@@ -17,7 +17,7 @@ if (/mode=\d/.test(location.hash)) location.replace('leaderboard/' + location.ha
 
 /* ---- the play stage ----
  * Desktop swaps the poster for the game in place, so a visitor can try it without losing the page.
- * A touch device navigates to /polyball/play/ instead: the shell sets touch-action: none, and a
+ * A touch device navigates to /riffspin/play/ instead: the shell sets touch-action: none, and a
  * 39 MB wasm canvas inside a scrolling page is a fight between the game and the scroll.
  * Either way the button is a real link to the game, so it works with no JavaScript at all.
  */
@@ -68,7 +68,7 @@ function embed() {
   document.querySelector('.loop-note')?.setAttribute('hidden', '');
   document.querySelector('.stage-row .pause')?.remove();
   const f = document.createElement('iframe');
-  f.src = '/polyball/play/';
+  f.src = '/riffspin/play/';
   f.title = 'Riffspin, playable';
   f.allow = 'autoplay; fullscreen; gamepad';
   stage.replaceChildren(f);
@@ -86,7 +86,7 @@ if (playTargets.length && stage && !coarse) {
   // ?play is the deep link for end cards and QR codes: skip the poster step entirely.
   if (new URLSearchParams(location.search).has('play')) embed();
 } else if (coarse && new URLSearchParams(location.search).has('play')) {
-  location.replace('/polyball/play/');
+  location.replace('/riffspin/play/');
 }
 
 /* ---- trailer: nothing is requested from YouTube until someone asks for it ---- */

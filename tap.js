@@ -5,7 +5,7 @@
  * PERFECT_BEAT_WINDOW, 0.06 s either side): on the beat, the burst leaves amber and the streak grows;
  * off it, the burst leaves red, stops dead at the switch, and the streak is over.
  *
- * Where it has none (/cv/, /polyball/, the note, the leaderboard), the item keeps its own clock and
+ * Where it has none (/cv/, /riffspin/, the note, the leaderboard), the item keeps its own clock and
  * rests until pressed: nothing on those pages moves by itself, and they have no Pause to stop a ring
  * that pulsed forever (WCAG 2.2.2). The first press is a count-in: the clock starts on that press and
  * nothing is judged; from the next beat on it plays as above. It rests again when the run ends.
@@ -37,7 +37,7 @@ const TRIM = 0;
 const KEY = 'beat-v1';
 const stored = () => { try { return JSON.parse(sessionStorage.getItem(KEY)) || {}; } catch (e) { return {}; } };
 let M = null, band = null;   // band.js, once fetched
-const voices = () => band ||= import('/polyball/band.js').then((m) => (M = m));
+const voices = () => band ||= import('/riffspin/band.js').then((m) => (M = m));
 
 // A page with no trace: the same offset maths on its own clock, which runs only from a count-in to
 // the end of that run.
@@ -51,7 +51,7 @@ function own() {
 
 // QA ST-02: restLabel overrides the rest-state text. The widget's own clock
 // (BEAT, above) is a generic UI pace shared by every no-trace page and stays
-// 120 regardless; only /polyball/ passes a different label here, because
+// 120 regardless; only /riffspin/ passes a different label here, because
 // that page's actual game runs at 100 BPM (band.js), and a NUMBER on this
 // page has to either match the widget's own clock (120, still wrong versus
 // the game) or the game (100, wrong versus the widget it is actually tapping
