@@ -306,7 +306,7 @@ function startGL(canvas, { beatMs = 500, lanes = 12, onBeat, onLost, onTap, dprC
     raf = requestAnimationFrame(frame);
   };
   const go = () => { if (!raf && !lost) raf = requestAnimationFrame(frame); };
-  io = new IntersectionObserver(([e]) => { onScreen = e.isIntersecting; if (onScreen) go(); }, { threshold: 0.05 });
+  io = new IntersectionObserver((es) => { onScreen = es[es.length - 1].isIntersecting; if (onScreen) go(); }, { threshold: 0.05 });
   io.observe(canvas);
   document.addEventListener('visibilitychange', () => { if (!document.hidden) go(); });
   // Pointer events come from the hero section, not the canvas: the canvas sits at z-index -1 under the name, the
@@ -423,7 +423,7 @@ function start2D(canvas, { beatMs = 500, lanes: laneCount = 12, onBeat, onTap, v
     raf = requestAnimationFrame(frame);
   };
   const go = () => { if (!raf) raf = requestAnimationFrame(frame); };
-  const io = new IntersectionObserver(([e]) => { onScreen = e.isIntersecting; if (onScreen) go(); }, { threshold: 0.05 });
+  const io = new IntersectionObserver((es) => { onScreen = es[es.length - 1].isIntersecting; if (onScreen) go(); }, { threshold: 0.05 });
   io.observe(canvas);
   document.addEventListener('visibilitychange', () => { if (!document.hidden) go(); });
   const host = canvas.parentElement; // the section, not the canvas: see startGL

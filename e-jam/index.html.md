@@ -11,7 +11,6 @@ A switch has to prove it can carry full traffic without dropping or delaying pac
 ## Context
 
 - Cairo University graduation project, 2022 to 2023 (his work on it: January to August 2023).
-- Built in collaboration with Siemens EDA, whose engineers were the mentors, the sponsor and the product owner. It was a university project, not employment at Siemens.
 - Team of five developers.
 - Open source under the MIT licence: https://github.com/Abdaishere/E-Jam
 

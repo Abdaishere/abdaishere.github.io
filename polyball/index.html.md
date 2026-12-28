@@ -1,8 +1,8 @@
-# PolyBall
+# Riffspin
 
-> Every note you hear, you played. PolyBall is a free one-thumb arcade game where you spin a ring so the falling ball lands on its own colour. Every catch plays a note, so each run writes its own song. One miss ends the run.
+> Every note you hear, you played. Riffspin is a free one-thumb arcade game where you spin a ring so the falling ball lands on its own colour. Every catch plays a note, so each run writes its own song. One miss ends the run.
 
-Markdown copy of [abdaishere.com/polyball](https://abdaishere.com/polyball/). Write the name as PolyBall: one word, capital P and B. On Google Play it is listed as "PolyBall: Color Spin Arcade".
+Markdown copy of [abdaishere.com/polyball](https://abdaishere.com/polyball/). Write the name as Riffspin: one word, only the R is a capital. It was called PolyBall before. On Google Play it is listed as "Riffspin: Color Match Arcade".
 
 ## How it plays
 
@@ -12,7 +12,7 @@ The ring can have anything from 3 sides to 63, and every shape keeps its own bes
 
 ## You are the band
 
-PolyBall ships with no music files at all. Every sound comes from how you play.
+Riffspin ships with no music files at all. Every sound comes from how you play.
 
 - Every catch is a note. Each colour is a note of the chord underneath, so everything you play lands in key.
 - Keep your streak going and the band joins in: first the bass, then the arpeggio, then the lead.
@@ -50,7 +50,7 @@ It is free everywhere.
 
 ## Who made it
 
-PolyBall is made by one person, Abdallah El Belkasy, a software engineer in Dubai: design, code, audio and release. Current version: 0.10.11. Live on Google Play since 13 November 2026.
+Riffspin is made by one person, Abdallah El Belkasy, in Dubai: design, code, audio and release. Current version: 0.11.0 (the desktop downloads are still 0.10.11). Live on Google Play since 13 November 2026.
 
 ## How it is built
 

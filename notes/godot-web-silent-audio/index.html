@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>The Godot web build that played no sound · Abdallah El Belkasy</title>
-<meta name="description" content="PolyBall's browser build was silent from 19 to 22 September while its audio check passed. A runtime add_bus() on Godot's web export disconnects Master from the speakers. How I proved it, and the one-line fix.">
+<meta name="description" content="Riffspin's browser build was silent from 19 to 22 September while its audio check passed. A runtime add_bus() on Godot's web export disconnects Master from the speakers. How I proved it, and the one-line fix.">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#FAFAF7" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0A0B0F" media="(prefers-color-scheme: dark)">
@@ -68,9 +68,9 @@
     <button class="btn-plain menu-btn" type="button" id="menu" aria-expanded="false" aria-controls="nav">Menu</button>
     <nav class="nav" id="nav" aria-label="Site">
       <a href="/#work">Work</a>
-      <a href="/#path">Path</a>
-      <a href="/#about">About</a>
       <a href="/prints/">Prints</a>
+      <a href="/#open">Open source</a>
+      <a href="/#about">About</a>
       <a href="/#contact">Contact</a>
     </nav>
     <button class="btn-plain" type="button" id="theme"><span class="sr">Switch to </span><span class="t-light">Light</span><span class="t-dark">Dark</span><span class="sr"> theme</span></button>
@@ -101,8 +101,8 @@
         <p class="cap meta"><time datetime="2026-09-30">30 September 2026</time></p>
 
         <h2>19 to 22 September</h2>
-        <p>For three days my audio check said the browser build of <a href="/polyball/">PolyBall</a> was fine. The build made no sound at all. The Android build was fine, the desktop builds were fine, and the check passed every time I ran it.</p>
-        <p>PolyBall is a rhythm game. Every catch plays a note.</p>
+        <p>For three days my audio check said the browser build of <a href="/polyball/">Riffspin</a> was fine. The build made no sound at all. The Android build was fine, the desktop builds were fine, and the check passed every time I ran it.</p>
+        <p>Riffspin is a rhythm game. Every catch plays a note.</p>
 
         <h2>What the check was counting</h2>
         <p>The check loads the export in Chromium on a phone profile, wraps <code>AudioBufferSourceNode.prototype.start</code> and counts. Did the ambient bed start? Does it loop on its own instead of being restarted? Do notes fire once a run gets going? All yes. Godot was playing every sample. It was playing them into a graph that never reached the speakers.</p>
@@ -130,7 +130,7 @@ AudioServer.set_bus_send(i, "Master")</code></pre>
         <p>One line per bus:</p>
 <pre tabindex="0" role="region" aria-label="Code: the fix"><code><span class="c"># was: AudioServer.add_bus(i)</span>
 AudioServer.bus_count = i + 1</code></pre>
-        <p>Setting <code>bus_count</code> appends in place. On the web it goes through <code>set_sample_bus_count</code>, which adds the new bus to the end of the JavaScript list, in order. A <code>default_bus_layout.tres</code> takes that path too, which is probably why most projects never hit this. Only buses added at runtime with <code>add_bus()</code> are affected. PolyBall commit <code>c0cbe65</code>, 22 September.</p>
+        <p>Setting <code>bus_count</code> appends in place. On the web it goes through <code>set_sample_bus_count</code>, which adds the new bus to the end of the JavaScript list, in order. A <code>default_bus_layout.tres</code> takes that path too, which is probably why most projects never hit this. Only buses added at runtime with <code>add_bus()</code> are affected. Riffspin commit <code>c0cbe65</code>, 22 September.</p>
         <p>The same code is still in Godot 4.7 (<a href="https://github.com/godotengine/godot/blob/4.7-stable/servers/audio/audio_server.cpp#L873-L884"><code>add_bus()</code></a>, <a href="https://github.com/godotengine/godot/blob/4.7-stable/platform/web/js/libs/library_godot_audio.js#L871-L892"><code>addAt()</code> and <code>move()</code></a>) and was in master when I wrote this. It was reported upstream as <a href="https://github.com/godotengine/godot/issues/119026">godotengine/godot#119026</a> and fixed on 29 October 2026 by <a href="https://github.com/godotengine/godot/pull/123996">#123996</a>, for Godot 4.8.</p>
 
         <h2>The check that would have caught it</h2>
@@ -157,7 +157,7 @@ AudioNode.prototype.disconnect = function (...a) {
         <p>I measured the output once, got silence, and blamed the measurement, because my other numbers disagreed. Half of that was fair. The other half cost me two more days.</p>
         <p>If the thing you care about is sound coming out of a speaker, measure the last hop.</p>
 
-        <p class="end"><a class="more" href="/polyball/">Play PolyBall in the browser, sound on <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m0 0-6-6m6 6-6 6"/></svg></a></p>
+        <p class="end"><a class="more" href="/polyball/">Play Riffspin in the browser, sound on <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m0 0-6-6m6 6-6 6"/></svg></a></p>
       </div>
     </div>
   </article>
@@ -177,7 +177,6 @@ AudioNode.prototype.disconnect = function (...a) {
     </div>
     <ul role="list" class="links">
       <li><a class="more" href="https://github.com/Abdaishere">GitHub <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></li>
-      <li><a class="more" href="https://www.linkedin.com/in/abdallahelbelkasy">LinkedIn <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></li>
     </ul>
     <div class="foot">
       <p>© 2026 Abdallah El Belkasy</p>

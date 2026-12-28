@@ -69,7 +69,7 @@ function embed() {
   document.querySelector('.stage-row .pause')?.remove();
   const f = document.createElement('iframe');
   f.src = '/polyball/play/';
-  f.title = 'PolyBall, playable';
+  f.title = 'Riffspin, playable';
   f.allow = 'autoplay; fullscreen; gamepad';
   stage.replaceChildren(f);
   f.focus();
@@ -95,7 +95,7 @@ if (trailerBtn) trailerBtn.addEventListener('click', function () {
   const f = document.createElement('iframe');
   f.src = 'https://www.youtube-nocookie.com/embed/dyrDli1sBtU?autoplay=1';
   f.allow = 'autoplay; fullscreen';
-  f.title = 'PolyBall trailer';
+  f.title = 'Riffspin trailer';
   f.style.cssText = 'width:100%;aspect-ratio:16/9;border:1px solid var(--line);display:block';
   this.replaceWith(f);
 });

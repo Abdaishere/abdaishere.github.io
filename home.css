@@ -1,0 +1,424 @@
+/* abdaishere.com, the home page only: "One take".
+   Loaded after site.css, by / and nothing else. The page is one run of the game. The first screen has
+   the game's ring with a ball dropping on it, one side per section. Scrolling unrolls the ring into a
+   rail down the left edge; reaching a section catches its side; the last screen rolls the rail back
+   up into the ring and plays the run back (home.js).
+
+   Rules on top of site.css's:
+   - The eight ring colours (--s1..--s8, set on <body> by tools/build_home.py from the game's palette)
+     appear on the rail, the ring, the ball and things you can press. Never as text.
+   - Each project opens with one thing to see or do (.show), then few words (.say), then a fold or a link.
+   - Everything is in its final state without JavaScript and under reduced motion. Scripts only add
+     the run: .run on <html>, .caught on a section, c1..c8 (caught) and p1..p4 (played) on <body>, .play on a figure. */
+
+.home {
+  --rail-w: 8px;
+  --g: var(--bg);              /* the ground the ring stands on: a waiting side is its colour mixed into it */
+  --edge: color-mix(in srgb, var(--ink) 48%, transparent);
+  --wrap-l: max(var(--pad), calc((100vw - 84rem) / 2));
+  --rail-x: max(6px, calc(var(--wrap-l) - 1.75rem));
+  --plate: #0A0B0F;            /* the game's own ground: the ring is always shown on it */
+  --ballc: var(--s1);
+}
+@media (max-width: 40rem) { .home { --pad: 1.5rem; --rail-w: 5px; } }
+[data-side="1"] { --c: var(--s1); } [data-side="2"] { --c: var(--s2); } [data-side="3"] { --c: var(--s3); } [data-side="4"] { --c: var(--s4); }
+[data-side="5"] { --c: var(--s5); } [data-side="6"] { --c: var(--s6); } [data-side="7"] { --c: var(--s7); } [data-side="8"] { --c: var(--s8); }
+
+/* ---------------------------------------------------------------- the ring
+   Eight bars round a centre, side 1 on top, clockwise, and the ball resting on the top one. Every
+   length is a share of the ring's own width (cqw). home.js reads these bars to unroll them, so a
+   change here needs no change there. */
+.oct { position: relative; width: 100%; aspect-ratio: 1; container-type: inline-size; }
+.oct-sides { position: absolute; left: 50%; top: 50%; transform: rotate(var(--turn, 0deg)); }
+.oct i, .run-rail i { position: absolute; border-radius: 99px; border: 2px solid var(--c); background: color-mix(in srgb, var(--c) 16%, var(--g)); transition: background-color 350ms; }   /* waiting: hollow. Caught: full. */
+.oct i { border-width: max(0.9cqw, 2px); left: 0; top: 0; width: 33cqw; height: max(4.6cqw, 9px); transform: translate(-50%, -50%) rotate(calc((var(--k) - 1) * 45deg)) translateY(-44cqw); }
+.oct-ball { position: absolute; left: 50%; top: calc(6cqw - max(2.3cqw, 4.5px)); width: max(8.5cqw, 16px); aspect-ratio: 1; margin: 0 0 0 calc(max(8.5cqw, 16px) / -2); translate: 0 -100%; border-radius: 50%; background: var(--ballc); }
+html:not(.js) .home .oct i { background: var(--c); }
+.c1 i.s1, .c2 i.s2, .c3 i.s3, .c4 i.s4, .c5 i.s5, .c6 i.s6, .c7 i.s7, .c8 i.s8 { background: var(--c); }
+/* On paper the yellow and the mint sides need an edge to be seen at all. */
+@media (prefers-color-scheme: light) { :root:not([data-theme="dark"]) .home :is(.hero .oct, .run-rail) :is(i, b) { box-shadow: 0 0 0 1px var(--edge); } }
+:root[data-theme="light"] .home :is(.hero .oct, .run-rail) :is(i, b) { box-shadow: 0 0 0 1px var(--edge); }
+
+/* a side you played, not only caught: a line cut into the bar */
+:is(.p1 i.s1, .p2 i.s2, .p3 i.s3, .p4 i.s4)::after { content: ""; position: absolute; inset: 0; margin: auto; width: 46%; height: max(24%, 2px); border-radius: 9px; background: #0A0B0F; }
+
+/* a catch: the side answers, the ball squashes */
+.oct i.now { height: 9cqw; transition-duration: 60ms; }
+.run-rail i.now { animation: glow 520ms var(--ease-out); }
+@keyframes glow { 0% { box-shadow: 0 0 0 5px var(--c); } 100% { box-shadow: 0 0 0 0 transparent; } }
+
+/* ---------------------------------------------------------------- the rail
+   The ring, unrolled: the same eight bars down the left edge, all in view, and the ball riding them.
+   Without home.js, and under reduced motion, each section draws its own stretch instead (::before is
+   the side waiting, ::after the side caught). */
+.side { position: relative; }
+.side::before, .side::after { content: ""; position: absolute; left: var(--rail-x); top: 0; bottom: 0; width: var(--rail-w); pointer-events: none; }
+.side::before { background: color-mix(in srgb, var(--c) 26%, var(--g)); }
+.side::after { background: var(--c); transform: scaleY(0); transform-origin: 50% 0; }
+.side.caught::after, html:not(.js) .side::after { transform: none; }
+.run .side::before, .run .side::after { display: none; }
+.contact.side { --g: var(--ink); --edge: transparent; isolation: isolate; }
+/* It lives in the hero or in the last section, under their words and over their ground (home.js moves
+   it). The box is the screen below the header; --rx is where its line stands. */
+.home main { position: relative; z-index: 1; }          /* main's words stay over the rail when the last section holds it */
+.home .hero .trace { z-index: -3; }
+.run-rail { position: fixed; z-index: -1; left: 0; right: 0; top: var(--head); bottom: 0; pointer-events: none; contain: layout style; }
+.run-rail i { left: 0; top: 0; will-change: transform; }
+.run-rail .rail-x { position: absolute; left: var(--rail-x); width: var(--rail-w); height: 1px; }
+.docked .run-rail { visibility: hidden; }
+/* in flight the bars wear their full colour; once they are the rail, the sides still to catch
+   drain, top to bottom */
+.flying .run-rail i { background: var(--c); }
+.run:not(.flying) .run-rail i { transition-delay: calc(var(--k) * 45ms); }
+/* while the bars are on their way, the ring they came from is empty */
+.run:not(.dock1) #ring1 .oct, .run:not(.dock2) #ring2 .oct { visibility: hidden; }
+
+/* the ball: you. On the ring it is part of the ring (.oct-ball); on the rail it is this one. */
+.ball { position: fixed; z-index: 30; left: 0; top: 0; width: 18px; height: 18px; margin: -9px 0 0 -9px; pointer-events: none; }
+.ball::before { content: ""; position: absolute; inset: 0; border-radius: 50%; background: var(--ballc); box-shadow: 0 0 0 2px var(--g), 0 0 0 3px color-mix(in srgb, var(--ink) 55%, transparent); transition: background-color 300ms; }
+.ball.land::before { animation: land 420ms var(--ease-out); }
+html:not(.run) .ball, .docked .ball { display: none; }
+@keyframes land { 0% { transform: translateY(-14px) scale(0.9, 1.1); } 45% { transform: translateY(2px) scale(1.25, 0.75); } 100% { transform: none; } }
+@media print { .ball, .run-rail, .side::before, .side::after { display: none; } .oct { visibility: visible !important; } }
+
+/* the ball on the ring: it drops in once, then hops on every second beat of the page's clock, and
+   lands on it. Started by home.js from the hero's own beat, so Pause stops it too. */
+.oct-ball { transform-origin: 50% 100%; }
+.js .home:not(.c1) #ring1 .oct:not(.drop) .oct-ball { visibility: hidden; }     /* still in the air */
+.oct.drop .oct-ball { animation: drop 500ms cubic-bezier(0.45, 0, 0.9, 0.55); }
+@keyframes drop { from { transform: translateY(-70cqw) scale(0.94, 1.1); opacity: 0; } 25% { opacity: 1; } to { transform: scale(0.94, 1.1); } }
+.oct.hop .oct-ball { animation: hop 620ms linear; }
+@keyframes hop {
+  0% { transform: none; animation-timing-function: cubic-bezier(0.2, 0.7, 0.5, 1); }
+  40% { transform: translateY(-15cqw); animation-timing-function: cubic-bezier(0.5, 0, 0.9, 0.5); }
+  80.6% { transform: scale(1.18, 0.78); }        /* 500 ms: the beat */
+  100% { transform: none; }
+}
+.oct.fall .oct-ball { animation: fall-through 460ms cubic-bezier(0.5, 0, 0.9, 0.6) both; }
+@keyframes fall-through { to { transform: translateY(52cqw) scale(0.6); opacity: 0; } }
+
+/* the pad: where a side starts. Its number of eight, and the chord it plays. Data, so mono. */
+.pad { display: flex; align-items: center; gap: 0.6rem; margin-bottom: clamp(1.25rem, 3vh, 2rem); font: 500 0.75rem/1.5 var(--mono); letter-spacing: 0.08em; color: var(--mut); font-variant-numeric: tabular-nums; }
+.pad::before { content: ""; flex: none; width: 1.75rem; height: 4px; border-radius: 2px; background: var(--c); }
+.js .side .pad::before { transform: scaleX(0); transform-origin: 0 50%; transition: transform 500ms var(--ease-out) 150ms; }
+.js .side.caught .pad::before { transform: none; }
+.pad b { font-weight: 500; color: var(--ink); }
+.pad span { visibility: hidden; padding: 0 0.4rem; border: 1px solid var(--line); border-radius: 2px; letter-spacing: 0.04em; }
+body.snd .pad span { visibility: visible; }   /* a chord name says nothing until it can be heard */
+.contact .pad { color: color-mix(in srgb, var(--bg) 72%, transparent); }
+.contact .pad b { color: var(--bg); }
+.contact .pad span { border-color: color-mix(in srgb, var(--bg) 30%, transparent); }
+
+/* the mark in the header: the same ring, always there, turned so the side you are on is on top */
+.ring-mark { flex: none; width: 30px; height: 30px; fill: none; stroke-width: 2.6; stroke-linecap: round; border-radius: 50%; background: var(--plate); box-shadow: 0 0 0 1px var(--line); transform: rotate(var(--mark, 0deg)); transition: transform 600ms var(--ease-out); }
+path.s1 { stroke: var(--s1); } path.s2 { stroke: var(--s2); } path.s3 { stroke: var(--s3); } path.s4 { stroke: var(--s4); }
+path.s5 { stroke: var(--s5); } path.s6 { stroke: var(--s6); } path.s7 { stroke: var(--s7); } path.s8 { stroke: var(--s8); }
+.js .ring-mark path { opacity: 0.28; transition: opacity 400ms; }
+.c1 path.s1, .c2 path.s2, .c3 path.s3, .c4 path.s4, .c5 path.s5, .c6 path.s6, .c7 path.s7, .c8 path.s8 { opacity: 1 !important; }
+@media (prefers-reduced-motion: reduce) { .ring-mark, .js .ring-mark path, .oct i, .take-ring .oct-sides, .js .side .pad::before { transition: none !important; } }
+
+/* ---------------------------------------------------------------- the first screen
+   Narrow: the name, the claim, the ring with the rule beside it, the numbers, the words.
+   Wide: the words on the left, the ring on the right with the numbers inside it. */
+.home .hero-grid { container-type: inline-size; }        /* the name is sized by the column, not the window: a classic scrollbar is part of 100vw */
+.home .hero h1 { font-size: min(calc(100cqi / 4.75), 15rem); }
+.home .hero { align-content: start; }
+.home .hero-grid { row-gap: 1.1rem; }
+/* the soft ground behind each block of words, on a layer under all of them: as a shadow of the block
+   itself it washed out the last line of the block above */
+.home .hero .knock { background: none; box-shadow: none; }
+.home .hero .knock::before { content: ""; position: absolute; inset: 0; z-index: -2; background: color-mix(in srgb, var(--bg) 84%, transparent); box-shadow: 0 0 0 12px color-mix(in srgb, var(--bg) 84%, transparent), 0 0 48px 32px color-mix(in srgb, var(--bg) 70%, transparent); }
+.start { display: grid; grid-template-columns: minmax(0, 46fr) minmax(0, 54fr); gap: 1.1rem 1.25rem; align-items: center; }
+.start .ring { display: contents; }
+.start .oct { max-width: 19rem; margin-top: max(1.75rem, 7cqi); }          /* room for the ball */
+.start .ledger { grid-column: 1 / -1; grid-row: 2; }
+.rule { display: grid; justify-items: start; gap: 0.75rem; }
+.rule p { max-width: 38ch; font: 500 clamp(0.9375rem, 1.5vw, 1.125rem)/1.42 var(--sans); color: var(--ink); text-wrap: pretty; }
+.rule .btn-plain { background: var(--bg); white-space: nowrap; }
+.rule .btn-plain .s-on, .rule .btn-plain[aria-pressed="true"] .s-off, .rule .btn-plain .so-on, .rule .btn-plain[aria-pressed="true"] .so-off { display: none; }
+.rule .btn-plain[aria-pressed="true"] .s-on, .rule .btn-plain[aria-pressed="true"] .so-on { display: inline; }
+.rule .btn-plain[aria-pressed="true"] { color: var(--ink); border-color: var(--ink); }
+.home .hero .cite-src { display: inline; }
+.home .ledger.in-hero dt { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+@media (max-width: 59.99rem) {
+  .home .ledger.in-hero { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.75rem; border: 0; border-top: 1px solid var(--line); padding: 0.75rem 0 0; }
+}
+@media (max-width: 40rem) {
+  .home .hero { padding-top: 1.25rem; }
+  .home .hero .lede { font-size: 1rem; }
+  .home .hero .cta .btn { flex: 1 1 0; padding-inline: 0.5rem; }
+  /* three numbers on one line: the value, its unit, and whose it is. The sentence stays for screen readers. */
+  .home .ledger.in-hero dd { font-size: clamp(1.75rem, 9vw, 2.5rem); flex-flow: column nowrap; align-items: flex-start; gap: 0.2rem; }
+  .home .ledger.in-hero .unit { font-size: 0.75rem; }
+  .home .ledger.in-hero cite a { display: inline-flex; align-items: center; min-height: 44px; }
+  .home .hero .cite-src { display: none; }
+  .home .fig-row .cap:first-child { display: none; }
+  .home .fig-row { margin-top: 0.75rem; }
+}
+@media (max-width: 59.99rem) and (max-height: 30rem) { .home .hero h1 { font-size: min(calc(100cqi / 4.75), 21svh); } }   /* a phone on its side */
+@media (min-width: 60rem) {
+  .home .hero { align-content: center; }
+  .home .hero-grid { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); grid-template-rows: auto auto auto; column-gap: 4rem; row-gap: clamp(1.25rem, 3.4svh, 2.25rem); align-content: center; }
+  .home .hero-grid > * { grid-column: 1; }
+  .home .hero h1 { font-size: calc((100cqi - 4rem) * 7 / 12 / 4.75); align-self: end; }
+  .home .hero .claim { font-size: clamp(1.75rem, 3.1vw, 2.75rem); }
+  .home .hero .start { grid-column: 2; grid-row: 1 / span 3; align-self: center; grid-template-columns: minmax(0, 1fr); justify-items: center; gap: 1.5rem; }
+  .start .ring { display: grid; grid-template-columns: 100%; place-items: center; width: min(100%, clamp(16rem, 100svh - 25rem, 31rem)); margin-top: 2.5rem; }
+  .start .oct { grid-area: 1 / 1; max-width: none; margin-top: 0; }
+  /* the ground inside the ring: the numbers stand clear of the traffic */
+  .start .ring::before { content: ""; position: relative; z-index: -2; grid-area: 1 / 1; width: 82%; aspect-ratio: 1; clip-path: polygon(29.3% 0, 70.7% 0, 100% 29.3%, 100% 70.7%, 70.7% 100%, 29.3% 100%, 0 70.7%, 0 29.3%); background: color-mix(in srgb, var(--bg) 80%, transparent); }
+  .home .ledger.in-hero { grid-area: 1 / 1; grid-template-columns: auto; gap: clamp(0.4rem, 1.6svh, 1.1rem); padding: 0; border: 0; text-align: center; }
+  .home .ledger.in-hero .m dd { justify-content: center; font-size: clamp(2rem, 5.6svh, 3.25rem); }
+  .rule { justify-items: center; text-align: center; }
+  .rule p { text-wrap: balance; }
+}
+
+/* ---------------------------------------------------------------- a project: something to see or do, then few words */
+.home .sec { padding-block: clamp(2.5rem, 7vh, 5.5rem) clamp(3rem, 9vh, 6.5rem); }
+.home #work > .sec:first-child { border-top: 1px solid var(--line); }
+.duo { display: grid; gap: 1.25rem clamp(1.75rem, 5vw, 5rem); align-items: start; }
+.duo.even { row-gap: clamp(2.5rem, 7vh, 4rem); }
+.duo > * { min-width: 0; }
+.say { display: grid; gap: 1.1rem; align-content: start; }
+.home h2 { font-size: clamp(2.75rem, 7.5vw, 6rem); font-weight: 800; line-height: 0.92; letter-spacing: -0.04em; }
+.home h2 .sub { display: block; max-width: 30ch; margin-top: 0.9rem; font: 400 clamp(1.0625rem, 1.5vw, 1.25rem)/1.4 var(--sans); letter-spacing: 0; color: var(--mid); text-wrap: pretty; }
+.home #how-h, .home #open-h, .home #about-h, .home #contact-h { font-size: clamp(2rem, 4.4vw, 3.5rem); font-weight: 700; line-height: 1; letter-spacing: -0.035em; }
+.pull { font: 700 clamp(1.375rem, 2.3vw, 2rem)/1.25 var(--display); letter-spacing: -0.025em; text-wrap: balance; }
+.pull span { background: linear-gradient(transparent 64%, color-mix(in srgb, var(--c) 46%, transparent) 0); padding-inline: 0.12em; margin-inline: -0.12em; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+.facts { display: grid; border-top: 1px solid var(--line); }
+.facts > div { display: grid; grid-template-columns: 6.5rem minmax(0, 1fr); gap: 0.75rem; padding-block: 0.6rem; border-bottom: 1px solid var(--line); }
+.facts dt { font: 500 0.75rem/1.9 var(--mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--mut); }
+.facts dd { font-size: 0.9375rem; color: var(--mid); text-wrap: pretty; }
+.facts dd b { font: 700 1.0625rem var(--display); color: var(--ink); font-variant-numeric: tabular-nums; }
+.home .links { display: flex; flex-wrap: wrap; align-items: center; gap: 0.25rem 1.25rem; }
+.home .links .btn { margin-right: 0.25rem; }
+.show { display: grid; gap: 0.9rem; }
+.show > figure { display: grid; gap: 0.9rem; min-width: 0; }
+.show > .band { margin-top: 0.75rem; }
+.linkish { display: inline; padding: 0; border: 0; background: none; font: inherit; color: var(--mid); text-decoration: underline; text-underline-offset: 0.22em; cursor: pointer; position: relative; }
+.linkish::after { content: ""; position: absolute; inset: -14px -8px; }
+.linkish:hover { color: var(--ink); }
+.linkish[hidden] { display: none; }
+.linkish .p-off, .linkish[data-paused="true"] .p-on { display: none; }
+.linkish[data-paused="true"] .p-off { display: inline; }
+
+/* DOM order is reading order: the name, the thing to see or do, then the words. Wide screens put the
+   figure beside the other two with grid placement, so nothing is reordered for a keyboard or a reader. */
+@media (min-width: 60rem) {
+  .duo:not(.even) { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); grid-template-rows: auto 1fr; }
+  .duo:not(.even) > h2 { grid-area: 1 / 1; }
+  .duo:not(.even) > .say { grid-area: 2 / 1; }
+  .duo:not(.even) > .show { grid-area: 1 / 2 / span 2; }
+  .duo.flip { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); }
+  .duo.flip > h2 { grid-area: 1 / 2; }
+  .duo.flip > .say { grid-area: 2 / 2; }
+  .duo.flip > .show { grid-area: 1 / 1 / span 2; }
+  .duo.even { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+}
+@media (min-width: 60rem) and (min-height: 52rem) { .show { position: sticky; top: calc(var(--head) + 1.5rem); } }
+
+/* the fold: detail on request, with nothing deleted */
+.fold { margin-top: clamp(2rem, 5vh, 3.5rem); border-block: 1px solid var(--line); }
+.fold summary { display: flex; align-items: center; gap: 0.75rem; min-height: 56px; cursor: pointer; font: 600 1rem/1.3 var(--sans); list-style: none; }
+.fold summary::-webkit-details-marker { display: none; }
+.fold summary::before { content: ""; flex: none; width: 14px; height: 14px; background: linear-gradient(var(--ink) 0 0) 50% / 100% 2px no-repeat, linear-gradient(var(--ink) 0 0) 50% / 2px 100% no-repeat; transition: transform 200ms var(--ease-out); }
+.fold[open] summary::before { transform: rotate(45deg); }
+.fold summary:hover span { text-decoration: underline; text-underline-offset: 0.22em; }
+.fold-in { display: grid; gap: clamp(1.5rem, 4vh, 2.5rem); padding-block: 0.5rem clamp(2rem, 5vh, 3rem); }
+.fold-in .meta { margin-top: 0; }
+
+/* ---------------------------------------------------------------- Fig. 02, the reel (the game)
+   One real clip in a phone, then three screens. Wide: one row that fits. Narrow: a strip for the thumb. */
+.reel-strip { display: flex; align-items: flex-end; gap: clamp(0.5rem, 1.2vw, 1rem); }
+.phone { position: relative; flex: 1.7 1 0; min-width: 0; aspect-ratio: 9 / 16; border-radius: clamp(1rem, 2vw, 1.6rem); overflow: hidden; background: var(--plate); box-shadow: 0 0 0 2px var(--ink), 0 14px 30px -12px color-mix(in srgb, var(--ink) 45%, transparent); }
+.phone img, .phone video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.reel-strip .shot { flex: 1 1 0; min-width: 0; height: auto; border-radius: clamp(0.5rem, 1vw, 0.9rem); border: 1px solid var(--line); }
+@media (max-width: 40rem) {
+  .reel-strip { margin-inline: calc(var(--pad) * -1 + var(--rail-x) + var(--rail-w) + 6px) calc(var(--pad) * -1); padding: 0.5rem var(--pad) 1.25rem calc(var(--pad) - var(--rail-x) - var(--rail-w) - 6px); overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain; }
+  .reel-strip::-webkit-scrollbar { display: none; }
+  .phone { flex: none; width: 62vw; scroll-snap-align: center; }
+  .reel-strip .shot { flex: none; width: 46vw; scroll-snap-align: center; }
+}
+
+/* the five colours: the game's note engine, playable (band.js, the same one /polyball/ uses) */
+.band { display: grid; gap: 0.75rem; padding: 1rem; border: 1px solid var(--line); background: var(--panel); }
+.band-keys { display: flex; gap: clamp(0.4rem, 1.5vw, 0.75rem); }
+.band-key { flex: 1 1 0; max-width: 4rem; aspect-ratio: 1; min-height: 44px; border: 0; border-radius: 50%; background: var(--k); color: #0A0B0F; font: 700 1rem var(--display); cursor: pointer; box-shadow: 0 0 0 1px color-mix(in srgb, var(--ink) 30%, transparent); transition: transform 90ms; -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+.band-key:hover { transform: translateY(-2px); }
+.band-key:focus-visible { border-radius: 50%; outline-offset: 4px; }
+.band-key:active { transform: scale(0.94); }
+.band-key.hit { animation: hit 260ms var(--ease-out); }
+@keyframes hit { 0% { box-shadow: 0 0 0 0 var(--k); } 100% { box-shadow: 0 0 0 14px transparent; } }
+.band-read, .band-layers { display: flex; flex-wrap: wrap; gap: 0.25rem 1.25rem; font: 500 0.75rem/1.6 var(--mono); letter-spacing: 0.06em; text-transform: uppercase; color: var(--mut); }
+.band-read b { color: var(--ink); font-weight: 500; }
+.band-layers li { display: inline-flex; gap: 0.4rem; align-items: center; }
+.band-layers li::before { content: ""; width: 8px; height: 8px; border-radius: 50%; border: 1px solid var(--mut); }
+.band-layers li.in { color: var(--ink); }
+.band-layers li.in::before { background: var(--signal-fill); border-color: var(--signal-fill); }
+@media (prefers-reduced-motion: reduce) { .band-key, .band-key.hit { transition: none; animation: none; } }
+
+/* ---------------------------------------------------------------- Fig. 03, the state machine (E-Jam)
+   The map is a fixed-ratio box: the SVG carries the edges, real text carries the states, so the words
+   never scale with the drawing. */
+.fsm-map { position: relative; aspect-ratio: 360 / 250; max-width: 38rem; }
+.fsm-map svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.fsm-map path { stroke: var(--mut); stroke-width: 1.1; vector-effect: non-scaling-stroke; transition: stroke 200ms; }
+.fsm-map path.hot { stroke: var(--signal); stroke-width: 2.4; }
+.st { position: absolute; left: var(--x); top: var(--y); width: 25.5%; height: 16%; transform: translate(-50%, -50%); display: grid; place-items: center; border: 1px solid var(--ink); border-radius: 2px; background: var(--panel); font: 500 clamp(0.6875rem, 2.9vw, 0.875rem)/1 var(--mono); transition: background-color 200ms, color 200ms; }
+.st.on { background: var(--signal-fill); border-color: var(--signal-fill); color: var(--on-signal); }
+.fsm-map.no .st.on { animation: refuse 320ms; }
+@keyframes refuse { 20% { transform: translate(calc(-50% - 5px), -50%); } 50% { transform: translate(calc(-50% + 5px), -50%); } 80% { transform: translate(calc(-50% - 3px), -50%); } }
+.fsm-ctl { display: grid; gap: 0.75rem; max-width: 38rem; }
+.fsm-log { min-height: 3.2em; font-size: 0.9375rem; color: var(--mid); }
+.fsm-log b { font-weight: 600; color: var(--ink); }
+.fsm-keys { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+.fsm-keys button { min-height: 44px; padding: 0 0.8rem; border: 1px solid var(--line); border-radius: 2px; background: var(--panel); color: var(--ink); font: 500 0.75rem var(--mono); letter-spacing: 0.02em; cursor: pointer; transition: border-color var(--t), background-color var(--t); touch-action: manipulation; }
+.fsm-keys button:hover { border-color: var(--ink); }
+.fsm-keys button:active { background: var(--line); }
+.fsm-tally span { color: var(--ink); font-weight: 500; font-variant-numeric: tabular-nums; }
+@media (prefers-reduced-motion: reduce) { .fsm-map.no .st.on { animation: none; } .fsm-map path, .st { transition: none; } }
+/* forced colours drop backgrounds: the current state and the keys keep an outline instead */
+@media (forced-colors: active) { .st.on { outline: 3px solid Highlight; outline-offset: -3px; } .band-key { border: 2px solid ButtonText; } .ring-mark, .oct, .run-rail { forced-color-adjust: none; } }
+
+/* ---------------------------------------------------------------- Fig. 04, Monitor Buddy
+   The photo of the real thing, and its screen at the screen's own shape (320 by 172). The screen is
+   always dark: it is a screen. The keys under it swap the picture for another real one (home.js). */
+.bd-stage { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.9rem; align-items: center; }
+.bd-photo { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 2px; background: var(--line); }
+.bd-screen { position: relative; aspect-ratio: 320 / 172; border-radius: clamp(0.6rem, 2.2cqi, 1.1rem); overflow: hidden; background: #000; box-shadow: 0 0 0 2px var(--ink), 0 14px 30px -14px color-mix(in srgb, var(--ink) 45%, transparent); }
+.bd-screen img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; image-rendering: pixelated; }
+.bd-screen.swap img { animation: bd-in 180ms steps(3) both; }
+.bd-screen.shake { animation: bd-shake 420ms linear; }
+@keyframes bd-in { from { opacity: 0; } }
+@keyframes bd-shake { 15% { transform: translateX(-7px) rotate(-2deg); } 40% { transform: translateX(7px) rotate(2deg); } 65% { transform: translateX(-5px) rotate(-1deg); } 85% { transform: translateX(4px); } }
+.bd-ctl { display: grid; gap: 0.75rem; }
+.bd-ctl .fsm-log { min-height: 3.2em; }
+.fsm-keys button[aria-pressed="true"] { border-color: var(--ink); background: var(--line); }
+@media (min-width: 34rem) { .bd-stage { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }
+@media (prefers-reduced-motion: reduce) { .bd-screen.swap img, .bd-screen.shake { animation: none; } }
+
+/* ---------------------------------------------------------------- side 5: the printed objects, on a turntable
+   As served: three studio stills (transparent, the backdrop is drawn here so it follows the theme), each a
+   link to its write-up. turn.js (.live) makes it a stage: one object, large, turning; the others are buttons.
+   The clips carry the same backdrop: tools/turn/encode.py draws it from the same two colours. */
+.turn { --bd0: #F1EFE9; --bd1: var(--bg); }      /* the light falls off into the page colour: the stage has no edge */
+@supports (color: light-dark(#000, #fff)) { .turn { --bd0: light-dark(#F1EFE9, #1B1D23); } }
+.objects { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(0.75rem, 2vw, 1.5rem); }
+.objects li > a { display: grid; gap: 0.7rem; text-decoration: none; }
+.objects img, .turn-stage { background: radial-gradient(ellipse 50% 50% at 50% 50%, var(--bd0), var(--bd1)); }
+.objects img { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 2px; }
+.objects a span { font: 600 1rem/1.3 var(--sans); text-wrap: pretty; }
+.objects a:hover span { text-decoration: underline; text-underline-offset: 0.22em; }
+.objects li small, .turn-credit small { display: block; margin-top: 0.4rem; }
+.turn-credit small { margin-top: 0; }
+.home #prints .links { margin-top: 1.25rem; }
+@media (max-width: 40rem) {
+  .turn:not(.live) .objects { display: flex; gap: 0.75rem; margin-inline: calc(var(--pad) * -1 + var(--rail-x) + var(--rail-w) + 6px) calc(var(--pad) * -1); padding: 0 var(--pad) 0.5rem calc(var(--pad) - var(--rail-x) - var(--rail-w) - 6px); overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain; }
+  .turn:not(.live) .objects::-webkit-scrollbar { display: none; }
+  .turn:not(.live) .objects li { flex: none; width: 72vw; scroll-snap-align: center; }
+}
+
+.turn.live { display: grid; gap: clamp(0.9rem, 2.2vh, 1.25rem); }
+.turn-view { position: relative; }
+.turn-stage { position: relative; aspect-ratio: 4 / 3; border-radius: 2px; overflow: hidden; cursor: grab; touch-action: pan-y; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+.turn-stage.drag { cursor: grabbing; }
+.turn-stage:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+.turn-stage img, .turn-stage video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
+.turn-stage video { opacity: 0; }
+.turn-stage video.on { opacity: 1; }
+.turn-hint { position: absolute; left: 0.75rem; bottom: 0.7rem; display: inline-flex; align-items: center; gap: 0.5rem; font: 500 0.6875rem/1 var(--mono); letter-spacing: 0.1em; text-transform: uppercase; color: var(--mid); opacity: 0; transition: opacity 400ms; pointer-events: none; }
+.turn-hint::before { content: ""; width: 1.6rem; height: 1px; background: currentColor; box-shadow: 0 0 0 0 currentColor; }
+.turn.ready:not(.used) .turn-hint { opacity: 1; }
+.turn-pause { position: absolute; right: 0.5rem; bottom: 0.5rem; min-height: 36px; border-color: transparent; background: color-mix(in srgb, var(--bd0) 70%, transparent); }
+.turn-pause .p-off, .turn-pause[data-paused="true"] .p-on { display: none; }
+.turn-pause[data-paused="true"] .p-off { display: inline; }
+.turn-say { display: grid; gap: 0.35rem; align-content: start; min-height: 4.5rem; }
+.turn-title { display: inline; justify-self: start; color: inherit; text-decoration: none; font: 600 1.125rem/1.3 var(--sans); letter-spacing: 0; text-wrap: pretty; }      /* the size the titles have as stills: the section has one heading */
+.turn-title svg { display: inline; vertical-align: -0.1em; margin-left: 0.4em; width: 0.8em; height: 0.8em; fill: none; stroke: var(--mut); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; transition: transform 300ms var(--ease-out), stroke var(--t); }
+.turn-title:hover span { text-decoration: underline; text-decoration-thickness: 0.06em; text-underline-offset: 0.14em; }
+.turn-title:hover svg { stroke: var(--ink); transform: translateX(4px); }
+.turn.live .objects { display: flex; gap: 0.5rem; margin: 0; padding: 0; list-style: none; }
+.turn.live .objects li { flex: 1 1 0; min-width: 0; max-width: 11rem; }
+.ob-pick { display: grid; gap: 0.4rem; width: 100%; padding: 0.3rem 0.3rem 0.5rem; border: 1px solid var(--line); border-radius: 2px; background: none; color: var(--mid); font: 500 0.75rem/1.2 var(--mono); letter-spacing: 0.08em; text-transform: uppercase; text-align: left; cursor: pointer; }
+.ob-pick span { padding-inline: 0.25rem; }
+.ob-pick:hover { border-color: var(--ink); color: var(--ink); }
+.ob-pick[aria-pressed="true"] { border-color: var(--ink); color: var(--ink); box-shadow: inset 0 -3px 0 var(--s5); }
+@media (max-width: 40rem) {
+  .turn-view { margin-right: calc(var(--pad) * -1); }
+  .turn-stage { border-radius: 2px 0 0 2px; }
+}
+/* Wide screens: the stage beside the heading, as in the other sections (DOM order stays heading, stage, words). */
+@media (min-width: 60rem) {
+  #prints.turning .wrap { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); grid-template-rows: auto auto auto auto 1fr; column-gap: clamp(1.75rem, 5vw, 5rem); align-items: start; }
+  #prints.turning .pad { grid-area: 1 / 1 / auto / -1; }
+  #prints.turning .sec-head { grid-area: 2 / 1; }
+  #prints.turning .turn { display: contents; }
+  #prints.turning .turn-view { grid-area: 2 / 2 / span 4; }
+  #prints.turning .objects { grid-area: 3 / 1; }
+  #prints.turning .turn-say { grid-area: 4 / 1; margin-top: 1.25rem; }
+  #prints.turning .links { grid-area: 5 / 1; }
+}
+@media (prefers-reduced-motion: reduce) { .turn-hint, .turn-title svg { transition: none; } }
+@media (forced-colors: active) { .ob-pick[aria-pressed="true"] { outline: 2px solid Highlight; } }
+
+/* ---------------------------------------------------------------- Fig. 05: sent, counted, not heard */
+.sent-fig { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr) minmax(0, 1fr); align-items: stretch; container-type: inline-size; }
+.sent-fig .cell { display: grid; gap: 0.5rem; align-content: start; padding: 0.9rem 0.75rem; border: 1px solid var(--line); border-left-width: 0; min-height: max(6.5rem, 22cqi); }
+.sent-fig .cell:first-child { border-left-width: 1px; }
+.sent-fig .lbl { font: 500 0.75rem/1.4 var(--mono); letter-spacing: 0.06em; text-transform: uppercase; color: var(--mut); }
+.sent-fig b { font: 700 clamp(1.125rem, 5.2cqi, 2.5rem)/1 var(--display); letter-spacing: -0.02em; }
+.sent-fig .gate { background: var(--panel); border-color: var(--ink); border-left-width: 1px; }
+.sent-fig .gate b { color: var(--signal); }
+.sent-fig .spk b { color: var(--mut); }
+.sent-fig .dots { display: flex; gap: clamp(4px, 1cqi, 8px); align-items: center; height: clamp(1.5rem, 5.2cqi, 2.5rem); overflow: hidden; }
+.sent-fig .dots i { flex: 0 1 clamp(14px, 4.2cqi, 32px); height: clamp(6px, 1.4cqi, 10px); border-radius: 5px; background: var(--ink); }
+@media (max-width: 24rem) {
+  .sent-fig { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr) minmax(0, 1.15fr); }
+  .sent-fig .cell { padding-inline: 0.5rem; }
+  .sent-fig .lbl { letter-spacing: 0; }
+  .facts > div { grid-template-columns: minmax(0, 1fr); gap: 0; }
+}
+.sent.play .dots i { animation: send 600ms var(--ease-out) both; animation-delay: calc(var(--i) * 110ms + 150ms); }
+@keyframes send { from { transform: translateX(-28px); opacity: 0; } }
+
+/* ---------------------------------------------------------------- in the open and about, side by side
+   Three things to take, each one big line and one plain one. The whole row is the link. */
+.duo.even h2 { margin-bottom: clamp(1.25rem, 3vh, 2rem); }
+.open-say { max-width: 22ch; margin-bottom: clamp(1.5rem, 4vh, 2.25rem); font: 500 clamp(1.25rem, 2.3vw, 1.625rem)/1.3 var(--sans); color: var(--mid); text-wrap: balance; }
+.takes { border-top: 1px solid var(--line); }
+.takes a { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; column-gap: 1rem; padding-block: clamp(1rem, 2.6vh, 1.5rem); border-bottom: 1px solid var(--line); color: inherit; text-decoration: none; }
+.takes b { grid-area: 1 / 1; font: 700 clamp(1.75rem, 3.6vw, 2.75rem)/1.05 var(--display); letter-spacing: -0.03em; text-wrap: balance; }
+.takes span { grid-area: 2 / 1; margin-top: 0.45rem; font-size: clamp(1rem, 1.4vw, 1.125rem); line-height: 1.4; color: var(--mid); text-wrap: pretty; }
+.takes svg { grid-area: 1 / 2 / span 2; width: clamp(24px, 3vw, 32px); height: auto; aspect-ratio: 1; fill: none; stroke: var(--mut); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; transition: transform 300ms var(--ease-out), stroke var(--t); }
+.takes a:hover b { text-decoration: underline; text-decoration-thickness: 0.06em; text-underline-offset: 0.14em; }
+.takes a:hover svg { stroke: var(--ink); transform: translate(3px, -3px); }
+.takes li:last-child a:hover svg { transform: translateX(5px); }
+.duo.even .links { margin-top: 0.5rem; }
+#about .prose { max-width: 36ch; font-size: clamp(1.0625rem, 1.55vw, 1.3125rem); line-height: 1.5; }
+@media (prefers-reduced-motion: reduce) { .takes svg { transition: none; } }
+
+/* ---------------------------------------------------------------- the last screen: the rail rolls back up.
+   There the ring lies on the game's own dark ground, and turns: in a run back each side comes to the
+   top and the ball lands on it, as in the game. */
+.take-ring::before { content: ""; position: absolute; z-index: -2; inset: 0; border-radius: 50%; background: var(--plate); }
+.take-ring .oct { padding: 0; --g: var(--plate); }
+.take-ring .oct-sides { transition: transform 440ms cubic-bezier(0.5, 0, 0.2, 1); }
+.take { display: grid; gap: clamp(1.75rem, 6vw, 5rem); align-items: center; }
+.take-ring { position: relative; width: min(100%, 22rem); justify-self: center; }
+.take-count { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: 0.2rem; color: #F4F4F0; pointer-events: none; }
+.take-count b { font: 800 clamp(3rem, 9vw, 5.5rem)/0.9 var(--display); letter-spacing: -0.04em; font-variant-numeric: tabular-nums; }
+.take-count span { font: 500 0.75rem/1.4 var(--mono); letter-spacing: 0.1em; text-transform: uppercase; color: #A8ADB8; }
+.take-say { display: grid; justify-items: start; }
+.take-play { display: grid; justify-items: start; gap: 0.75rem; margin-top: clamp(1.5rem, 4vh, 2.5rem); padding-top: clamp(1.25rem, 3vh, 2rem); border-top: 1px solid color-mix(in srgb, var(--bg) 25%, transparent); width: 100%; }
+.take-play .btn { border-color: var(--signal-fill); }
+.take-play .btn svg { width: 18px; height: 18px; }
+.take-play .btn .i-stop, .take-play .btn.on .i-play { display: none; }
+.take-play .btn.on .i-stop { display: inline; }
+.take-count.named { padding-inline: 20%; text-align: center; }
+.take-count.named b { font-size: clamp(1.5rem, 5vw, 2.25rem); line-height: 1; text-wrap: balance; letter-spacing: -0.03em; }
+.take-line { min-height: 1.6em; font-size: 1.0625rem; color: var(--bg); text-wrap: pretty; max-width: 46ch; }
+.take-line a { color: inherit; }
+.contact .take-play .cap { max-width: 52ch; }
+.home .contact .links { display: flex; flex-wrap: wrap; gap: 0 1.5rem; margin-top: clamp(2rem, 5vh, 3rem); }
+@media (min-width: 53.75rem) { .take { grid-template-columns: minmax(14rem, 22rem) minmax(0, 1fr); } }
+@media (max-width: 53.74rem) { .take-ring { width: min(72vw, 18rem); } }

@@ -331,7 +331,7 @@ html.rm:not(.save-data) .plate-still { display: none; }
   .stat-v { display: block; font-size: 1.375rem; letter-spacing: -0.02em; line-height: 1.05; }
   .stat-v .from, .stat-v .to { font-size: 0.56em; letter-spacing: 0; }
   .stat-v .val { display: block; margin-top: 0.2rem; }
-  .stat-v:not(:has(.from))::before { content: "\200B"; display: block; }   /* the empty before line, so the figures align */
+  .stats:has(.from) .stat-v:not(:has(.from))::before { content: "\200B"; display: block; }   /* the empty before line, so the figures align */
   .stat-v .u { font-size: 0.5em; letter-spacing: 0; }
   .stat-l { font-size: 0.8125rem; line-height: 1.3; }
   .seework { display: none; }

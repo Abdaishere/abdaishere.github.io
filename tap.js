@@ -178,7 +178,7 @@ export function taps({ item = document.getElementById('beatitem'), tap = documen
   };
   const idle = () => { item.classList.toggle('held', !calm.matches && !!trace && trace.paused()); fill.style.opacity = last.o = '0'; g.clearRect(0, 0, 20, 20); last.r = ''; };
   function go() { if (!raf && running() && seen && !document.hidden) raf = requestAnimationFrame(frame); else if (!running()) idle(); }
-  new IntersectionObserver(([e]) => { seen = e.isIntersecting; go(); }).observe(item);
+  new IntersectionObserver((es) => { seen = es[es.length - 1].isIntersecting; go(); }).observe(item);
   document.addEventListener('visibilitychange', go);
 
   const sync = () => {

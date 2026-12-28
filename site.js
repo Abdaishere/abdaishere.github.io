@@ -105,14 +105,16 @@ if (weight && window.PerformanceObserver) {
   new PerformanceObserver((l) => take(l.getEntries())).observe({ type: 'resource', buffered: true });
 }
 
-/* ---- the nav marks the section being read. Contact wins whenever it is half in view; on a tall
-       screen the closing block never reaches the middle band, so it needs its own observer. ---- */
+/* ---- the nav marks every section in the middle band: two side by side light both, a stretch that has
+       no link lights none. Contact wins whenever it is half in view; on a tall screen the closing
+       block never reaches the middle band, so it needs its own observer. ---- */
 const links = new Map([...document.querySelectorAll('.nav a[href^="#"]')].map((a) => [a.hash.slice(1), a]));
 if (links.size) {
-  const mark = (id) => links.forEach((l, key) => (key === id ? l.setAttribute('aria-current', 'true') : l.removeAttribute('aria-current')));
-  let band = null, atEnd = false;
-  const spy = new IntersectionObserver((entries) => entries.forEach((e) => { if (e.isIntersecting) { band = e.target.id; if (!atEnd) mark(band); } }), { rootMargin: '-45% 0px -50% 0px' });
+  const band = new Set();
+  let atEnd = false;
+  const mark = () => links.forEach((l, id) => ((atEnd ? id === 'contact' : band.has(id)) ? l.setAttribute('aria-current', 'true') : l.removeAttribute('aria-current')));
+  const spy = new IntersectionObserver((entries) => { for (const e of entries) e.isIntersecting ? band.add(e.target.id) : band.delete(e.target.id); mark(); }, { rootMargin: '-45% 0px -50% 0px' });
   links.forEach((_, id) => { const el = document.getElementById(id); if (el && id !== 'contact') spy.observe(el); });
   const end = document.getElementById('contact');
-  if (end && links.has('contact')) new IntersectionObserver(([e]) => { atEnd = e.isIntersecting; mark(atEnd ? 'contact' : band); }, { threshold: 0.5 }).observe(end);
+  if (end && links.has('contact')) new IntersectionObserver((es) => { atEnd = es[es.length - 1].isIntersecting; mark(); }, { threshold: 0.5 }).observe(end);
 }
