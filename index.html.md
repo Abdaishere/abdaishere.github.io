@@ -44,7 +44,7 @@ A 1.47-inch ESP32-C6 desk screen with a face, on a 3D printed keyboard dock. It 
 
 ### Off the bed (2026)
 
-Things he designed and printed on a Creality K1 Max, written up the way they happened: a full-size 84 cm baseball bat printed in pieces on a printer whose box is 30 cm on every side, a Porsche Panamera desk sculpture in 44 slices, and three replacement parts for a toy gel blaster. The files are released under CC BY-NC-SA 4.0, with base meshes credited to their designers.
+Things he printed on a Creality K1 Max, most of them his own designs, written up the way they happened: a full-size 84 cm baseball bat printed in pieces on a printer whose box is 30 cm on every side, a Porsche Panamera desk sculpture in 44 slices, a black and copper arch to hang a friend's medal in, and three replacement parts for a toy gel blaster. A pink plastic toy AK, a display prop printed from stefano353's model, is written up too, without files. The files are released under CC BY-NC-SA 4.0, with base meshes credited to their designers.
 
 - All prints: https://abdaishere.com/prints/
 
@@ -54,7 +54,7 @@ He builds in the open. What can be taken and used:
 
 - Monitor Buddy: firmware and laptop helper for a desk screen with a face. https://github.com/Abdaishere/monitor-buddy
 - E-Jam: a test bench for network switches. https://github.com/Abdaishere/E-Jam
-- The print files: the bat, the Panamera and the blaster parts. https://abdaishere.com/prints/
+- The print files: the bat, the arch, the Panamera and the blaster parts. https://abdaishere.com/prints/
 - More: https://github.com/Abdaishere
 
 ## How he works

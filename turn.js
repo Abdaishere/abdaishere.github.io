@@ -1,8 +1,8 @@
 /* Off the bed: one printed object at a time, on a turntable.
  *
- * The page ships three stills (transparent, on a backdrop drawn by the stylesheet) as plain links.
+ * The page ships the stills (transparent, on a backdrop drawn by the stylesheet) as plain links.
  * This file is fetched when the section comes near and turns them into a stage: one object, large,
- * turning slowly; the other two wait as buttons. Each object is one short clip, a full turn rendered
+ * turning slowly; the others wait as buttons. Each object is one short clip, a full turn rendered
  * from the file he publishes (336 frames, 14 s), on the same backdrop, in a light and a dark version.
  * Dragging sideways scrubs the clip, so the object follows the finger. Left and Right turn it from
  * the keyboard, Home brings the front back. It turns by itself only while it is on screen, and Pause
@@ -51,7 +51,7 @@ export function boot(box, { onTurn } = {}) {
   const credit = el('div', 'turn-credit');      // a credit a licence asks for (the page's own <small>, with its link), moved here with its object
   say.append(title, credit);
 
-  /* ---- the other two wait as buttons ---- */
+  /* ---- the others wait as buttons ---- */
   list.setAttribute('aria-label', 'Which print is on the turntable');
   items.forEach((it, i) => {
     const b = el('button', 'ob-pick'); b.type = 'button';
