@@ -4,7 +4,7 @@
  * empty crown, and sixteen pictures of each plate on its way out, cut to the part of the frame that changes.
  * They are fetched when somebody reaches for the tray. Reduced motion, or a picture that fails: a straight change.
  */
-const DIR = '/img/turn/', CUT = [454, 196, 368, 460], N = 16;
+const DIR = '/img/turn/', CUT = [454, 200, 388, 460], N = 16;
 const PLATES = [['legend', 'Certified legend', 'crown'], ['clown', 'Certified clown', 'crown-clown'], ['birthday', 'Happy birthday', 'crown-birthday'], ['king', 'King of Ls', 'crown-king']];
 const el = (tag, cls) => { const n = document.createElement(tag); n.className = cls; return n; };
 
