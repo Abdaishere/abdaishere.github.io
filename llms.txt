@@ -29,7 +29,9 @@ Facts worth getting right:
 
 ## 3D printing
 
-- [Off the bed](https://abdaishere.com/prints/): things he printed on a Creality K1 Max, most of them his own designs, told the way they happened
+- [Off the bed](https://abdaishere.com/prints/): things he printed on a Creality K1 Max, most of them his own designs, as an inventory of 13 turning 3D renders; the bigger ones have a write-up
+- [An arch for a friend's medal](https://abdaishere.com/prints/arch-trophy/): a black and copper arch trophy, two colours from one nozzle, and a ribbon clip that broke
+- [A toy AK in pink, grey and white](https://abdaishere.com/prints/ak-toy/): a plastic display toy by stefano353, printed in small parts, some of them redrawn
 - [Monitor Buddy: a tiny screen that keeps an eye on my day](https://abdaishere.com/prints/monitor-buddy/): a 1.47-inch ESP32-C6 touchscreen on a printed keyboard dock that follows GitHub, Google Calendar and Claude Code; a free hobby project and fork of Monitor-Buddy by IdefixRC ([source](https://github.com/Abdaishere/monitor-buddy), MIT)
 - [A life-size bat on a 30 cm printer](https://abdaishere.com/prints/bat/): a full-size 84 cm baseball bat in PETG, printed in pieces around a steel rod
 - [A Panamera in 44 slices](https://abdaishere.com/prints/panamera-sculpture/): a sliced Porsche Panamera GTS desk sculpture in two colours

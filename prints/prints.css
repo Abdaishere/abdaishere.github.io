@@ -21,13 +21,13 @@
 .hero-fig.drawn .plot { display: block; width: 100%; height: auto; padding: 1.25rem 1rem; border: 1px solid var(--line); background: var(--panel); }
 .plot .rodl { stroke: var(--mut); stroke-width: 1; stroke-dasharray: 6 4; }
 .byline a { white-space: nowrap; }
-.hero-fig img, .entry .thumb img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; border: 1px solid var(--line); background: var(--panel); }
+.hero-fig img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; border: 1px solid var(--line); background: var(--panel); }
 
 /* studio renders are transparent: this is the ground the home page's turntable stands on, light or dark.
    A turning lead picture is the still with its clip laid over it (spin.js). */
 .studio, .spin { --bd0: #F1EFE9; }
 @supports (color: light-dark(#000, #fff)) { .studio, .spin { --bd0: light-dark(#F1EFE9, #1B1D23); } }
-.hero-fig img.studio, .fig img.studio, .entry .thumb img.studio, .minis img.studio { border-color: transparent; background: radial-gradient(ellipse 50% 50% at 50% 50%, var(--bd0), var(--bg)); }
+.hero-fig img.studio, .fig img.studio { border-color: transparent; background: radial-gradient(ellipse 50% 50% at 50% 50%, var(--bd0), var(--bg)); }
 .spin { position: relative; aspect-ratio: 4 / 3; overflow: hidden; }
 .hero-fig .spin img, .spin video { position: absolute; inset: 0; display: block; width: 100%; height: 100%; aspect-ratio: auto; object-fit: cover; border: 0; }
 .spin video { opacity: 0; }
@@ -162,23 +162,97 @@
 .hdr.live canvas { opacity: 1; }
 @media (max-width: 40rem) { .hdr { aspect-ratio: 16 / 9; } }
 @media (prefers-reduced-motion: reduce) { .hdr canvas { transition: none; } }
-.entries-list { margin-top: clamp(2rem, 5vh, 3.5rem); border-top: 1px solid var(--line); }
-.entry { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 1rem var(--gap); padding-block: clamp(1.25rem, 3vh, 2rem); border-bottom: 1px solid var(--line); }
-.entry > * { grid-column: 1 / -1; min-width: 0; }
-.entry .txt { display: grid; gap: 0.6rem; align-content: start; }
-.entry h2 { font: 700 clamp(1.5rem, 3vw, 2.25rem)/1.1 var(--display); letter-spacing: -0.025em; text-wrap: balance; }
-.entry h2 a { text-decoration: none; }
-.entry h2 a:hover { text-decoration: underline; text-decoration-thickness: 2px; }
-.entry .dek { max-width: 52ch; color: var(--mid); text-wrap: pretty; }
 /* units are case-sensitive (MM is megametres), so this line is not uppercased like the other labels.
    The dot rides on the item before it, so a wrapped line never starts with one. */
 .fl { display: flex; flex-wrap: wrap; gap: 0.25rem 0.6em; font: 500 0.8125rem/1.6 var(--mono); letter-spacing: 0.02em; color: var(--mut); font-variant-numeric: tabular-nums; }
 .fl li { white-space: nowrap; }
 .fl li:not(:last-child)::after { content: "·"; padding-left: 0.6em; }
+
+/* the inventory: every print is an object in a slot. inventory.js puts the picked one on the home page's
+   turntable (turn.js) with its sheet beside it. Without it: the slots, linking to the sheets under them. */
+.inv-head { display: grid; gap: clamp(1.5rem, 4vh, 2.5rem) var(--gap); }
+.inv-head .totals { margin-top: 0; }
+.inv { --bd0: #F1EFE9; margin-top: clamp(1.75rem, 4vh, 2.75rem); }
+@supports (color: light-dark(#000, #fff)) { .inv { --bd0: light-dark(#F1EFE9, #1B1D23); } }
+.inv .objects { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.5rem; }
+.inv .objects li { min-width: 0; }
+.inv .objects a, .ob-pick { position: relative; display: block; width: 100%; padding: 0; border: 1px solid var(--line); border-radius: 2px; background: radial-gradient(ellipse 60% 60% at 50% 45%, var(--bd0), var(--bg)); color: var(--mid); text-align: left; text-decoration: none; font: 500 0.6875rem/1.2 var(--mono); letter-spacing: 0.04em; text-transform: uppercase; cursor: pointer; overflow: hidden; }
+.ob-pick span, .inv .objects a span { display: block; padding: 0 0.5rem 0.5rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.inv .objects img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: contain; transition: transform 200ms var(--ease-out); }
+.ob-pick:hover, .ob-pick[aria-pressed="true"] { border-color: var(--ink); color: var(--ink); }
+.ob-pick:hover img { transform: translateY(-3px) scale(1.06); }
+.ob-pick[aria-pressed="true"] { box-shadow: inset 0 0 0 1px var(--ink); }
+.ob-pick[aria-pressed="true"]::after { content: ""; position: absolute; right: 0; top: 0; border: 0.45rem solid; border-color: var(--signal) var(--signal) transparent transparent; }
+.ob-pick:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+
+.sheets { margin-top: 1.5rem; }
+.sheet { display: grid; gap: 0.6rem; align-content: start; padding-block: 1.5rem; border-top: 1px solid var(--line); scroll-margin-top: calc(var(--head) + 3.25rem); }
+.sheet h2 { font: 700 clamp(1.375rem, 2.2vw, 1.75rem)/1.12 var(--display); letter-spacing: -0.02em; text-wrap: balance; }
+.sheet .label span { color: var(--ink); }
+.sheet .dek { max-width: 56ch; color: var(--mid); text-wrap: pretty; }
+.stats { display: grid; gap: 0 var(--gap); margin-top: 0.25rem; }
+.stats > div { display: grid; grid-template-columns: 6.5rem minmax(0, 1fr); gap: 0 0.75rem; padding-block: 0.4rem; border-bottom: 1px solid var(--line); font: 500 0.8125rem/1.5 var(--mono); }
+.stats dt { color: var(--mut); }
+.stats dd { color: var(--ink); font-variant-numeric: tabular-nums; }
+.stats .bar dd { display: grid; grid-template-columns: 7.5rem minmax(0, 1fr); align-items: center; gap: 0.75rem; }
+.stats i { display: block; height: 0.5rem; background: linear-gradient(var(--ink), var(--ink)) 0 0 / calc(var(--v) * 100%) 100% no-repeat, var(--line); }
+.acts { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1rem; margin-top: 0.5rem; }
+.acts .dl { display: inline-flex; align-items: center; min-height: 44px; }
+.acts .size { font: 400 0.75rem/1.5 var(--mono); color: var(--mut); }
+.inv-note { margin-top: 1rem; max-width: 80ch; }
+
+/* ---- on the turntable */
+.inv.live { display: grid; gap: 0.75rem clamp(1.5rem, 4vw, 3.5rem); }
+.inv.live .turn-say, .inv.live .sheet[hidden] { display: none; }
+.inv.live .sheets { margin-top: 0; }
+.inv.live .sheet { padding-top: 0.75rem; border-top: 0; }
+.turn-view { position: relative; min-width: 0; }
+.turn-stage { position: relative; aspect-ratio: 4 / 3; overflow: hidden; border: 1px solid var(--line); border-radius: 2px; background: radial-gradient(ellipse 50% 50% at 50% 50%, var(--bd0), var(--bg)); cursor: grab; touch-action: pan-y; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+.turn-stage.drag { cursor: grabbing; }
+.turn-stage:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+.turn-stage img, .turn-stage video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
+.turn-stage video { opacity: 0; }
+.turn-stage video.on { opacity: 1; }
+.turn-stage.in img { animation: pick 260ms var(--ease-out); }
+@keyframes pick { from { transform: translateY(10px) scale(0.94); opacity: 0.2; } }
+.turn-hint, .turn-tag { position: absolute; left: 0.75rem; font: 500 0.6875rem/1 var(--mono); letter-spacing: 0.1em; text-transform: uppercase; color: var(--mid); pointer-events: none; }
+.turn-hint { bottom: 0.9rem; opacity: 0; transition: opacity 300ms; }
+.inv.ready:not(.used) .turn-hint { opacity: 1; }
+.turn-tag { top: 0.9rem; }
+.turn-tag b { color: var(--ink); font-weight: 600; }
+.turn-pause { position: absolute; right: 0.5rem; bottom: 0.5rem; min-height: 36px; border-color: transparent; background: color-mix(in srgb, var(--bd0) 70%, transparent); }
+.turn-frame { position: relative; }
+.turn-pause[hidden] { display: none; }
+.turn-pause .p-off, .turn-pause[data-paused="true"] .p-on { display: none; }
+.turn-pause[data-paused="true"] .p-off { display: inline; }
+/* the crown's name plates (plates.js): a tray under the stage */
+.inv.live { overflow-anchor: none; }
+.plate-anim { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.plate-anim[hidden] { display: none; }      /* site.css makes every canvas a block */
+.turn-stage:has(.plate-anim:not([hidden])) .turn-hint, .turn-stage:has(.plate-anim:not([hidden])) > :is(img, video) { visibility: hidden; }
+.turn-stage.drop { outline: 1px dashed var(--mid); outline-offset: -0.5rem; }
+.turn-stage.over { outline: 2px solid var(--signal); }
+.plates { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.5rem; margin-top: 0.75rem; }
+.plates[hidden] { display: none; }
+.plates p { grid-column: 1 / -1; font: 600 0.75rem/1.4 var(--mono); color: var(--ink); }
+.plates p span { font-weight: 400; color: var(--mid); margin-left: 0.5rem; }
+.plate { display: grid; place-items: center; min-height: 48px; padding: 0.4rem; border: 1px solid var(--line); border-radius: 2px; background: var(--bd0); cursor: grab; touch-action: pan-y; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+.plate img { display: block; width: 100%; height: auto; pointer-events: none; transition: transform 200ms var(--ease-out); }
+.plate:hover { border-color: var(--ink); } .plate:hover img { transform: translateY(-2px); }
+.plate[aria-pressed="true"] { border-color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); cursor: default; }
+.plate:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+.plate.lifted img { opacity: 0.25; }
+.plates.busy .plate { cursor: progress; }
+.plate-ghost { position: fixed; left: 0; top: 0; z-index: 99; height: auto; pointer-events: none; filter: drop-shadow(0 10px 14px rgb(0 0 0 / 0.35)); }
+@media (max-width: 40rem) { .plates { grid-template-columns: repeat(2, minmax(0, 1fr)); }  .ob-pick span, .inv .objects a span { padding-inline: 0.3rem; font-size: 0.625rem; letter-spacing: 0; } .inv .objects { gap: 0.35rem; } }
 @media (min-width: 53.75rem) {
-  .entry .thumb { grid-column: 1 / 5; }
-  .entry .txt { grid-column: 5 / -1; }
+  .inv-head { grid-template-columns: minmax(0, 7fr) minmax(0, 6fr); align-items: end; }
+  .inv.live { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); grid-template-rows: auto 1fr; align-items: start; }
+  .inv.live .objects { grid-area: 1 / 1; }
+  .inv.live .turn-view { grid-area: 1 / 2 / span 2; position: sticky; top: calc(var(--head) + 3.25rem); }
+  .inv.live .sheets { grid-area: 2 / 1; min-height: 25rem; }
 }
+@media (prefers-reduced-motion: reduce) { .inv .objects img, .turn-hint, .plate img { transition: none; } .turn-stage.in img { animation: none; } }
 
 /* ---------------------------------------------------------------- the story
    18 px Plex on a 40rem column is ~70 characters a line. Chapter heads are small: they mark a turn
@@ -233,20 +307,6 @@
 .cm a { color: inherit; }
 .cw { font-size: 0.9375rem; color: var(--mid); text-wrap: pretty; }
 /* on the entries' own grid: heading in the image track, rows in the text track */
-/* mini projects: small cards between the posts and the Inspirations */
-.minis { margin-top: clamp(2.5rem, 6vh, 4rem); }
-.minis h2 { font: 650 1.375rem/1.25 var(--display); letter-spacing: -0.01em; }
-.minis .cap { margin-top: 0.4rem; max-width: 62ch; }
-.minis > ul { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); gap: 2rem var(--gap); margin-top: 1.25rem; }
-.minis li { min-width: 0; }
-.minis > ul > li { display: grid; gap: 0.5rem; align-content: start; }
-.minis img { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; border: 1px solid var(--line); background: var(--panel); }
-.minis li > .cap { margin-top: 0; }
-.minis h3 { font: 650 1.0625rem/1.3 var(--display); text-wrap: balance; }
-.minis li > p:not(.cap) { font-size: 0.9375rem; color: var(--mid); text-wrap: pretty; }
-.minis .get { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 0.75rem; }
-.minis .get a { padding-block: 0.7rem; margin-block: -0.35rem; font: 450 0.875rem/1.5 var(--mono); overflow-wrap: anywhere; }
-.minis .size { font: 400 0.75rem/1.5 var(--mono); color: var(--mut); white-space: nowrap; }
 .inspo { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 1rem var(--gap); margin-top: clamp(2.5rem, 6vh, 4rem); }
 .inspo > * { grid-column: 1 / -1; min-width: 0; }
 .inspo h2 { font: 650 1.375rem/1.25 var(--display); letter-spacing: -0.01em; }
@@ -260,3 +320,5 @@
   .crumb, .pager, .draft-note { display: none; }
   .fig.wide { width: 100%; }
 }
+
+@media (max-width: 40rem) { .inv-head .totals { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.75rem; } .inv-head .totals .m dt { font-size: 0.8125rem; line-height: 1.4; } }
